@@ -67,7 +67,7 @@ ZH_TW = {
     "clean.empty.group": "點擊下方「掃描此分類」開始檢查這一類項目",
     "recycle.info": "{0} 個項目，共佔用 {1}", "recycle.empty": "資源回收筒是空的",
     "recycle.confirm.title": "清空資源回收筒？", "recycle.confirm.msg": "資源回收筒中的 {0} 個檔案（共 {1}）將被永久刪除，無法復原。",
-    "toast.cleandone": "清理完成，釋放 {0}", "toast.skipped": "（跳過 {0} 項）", "toast.binemptied": "資源回收筒已清空",
+    "toast.cleandone": "清理完成，釋放 {0}", "toast.binemptied": "資源回收筒已清空",
     "toast.failed": "操作失敗",
     "dlg.clean.selected.title": "確認清理所選項目？", "dlg.clean.amount": "即將清理 {0} 的資料。",
     "dlg.clean.nrules": "即將清理 {0} 類項目，共 {1}。", "dlg.clean.confirmitems": "包含需要確認的項目：",
@@ -157,7 +157,7 @@ ZH_TW = {
     "settings.row.threads": "掃描執行緒數", "settings.row.threads.d": "執行緒越多掃描越快，但機械硬碟建議調低",
 
 
-    "settings.row.stats": "匿名使用統計", "settings.row.stats.d": "僅上報功能使用次數與錯誤碼，不含任何檔案資訊；目前版本完全不上傳資料",
+    "settings.row.stats": "匿名使用統計",
     "settings.row.crash": "當機報告",
     "settings.privacy.desc": "掃描資料全部保存在本機。本應用不收集、不上傳任何檔名、路徑與內容。",
     "settings.about.slogan": "清得明白，優化得安心。", "settings.about.support": "支援與意見回饋",

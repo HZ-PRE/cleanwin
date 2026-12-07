@@ -1,0 +1,45 @@
+<Window x:Class="CleanOptimize.App.Windows.NetworkWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource net.title}" Width="600" Height="620" MinWidth="480" MinHeight="460"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="{DynamicResource CardBgBrush}">
+  <Grid Margin="22">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="{DynamicResource net.title}" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,14"/>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel>
+        <TextBlock Text="{DynamicResource net.hint}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+        <DockPanel>
+          <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="{DynamicResource btn.refresh}" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Click="Refresh_Click"/>
+          <ComboBox x:Name="AdapterBox" MinWidth="180" MinHeight="36" VerticalContentAlignment="Center" SelectionChanged="Selection_Changed" AutomationProperties.Name="{DynamicResource net.adapter}" ToolTip="{Binding SelectedItem, RelativeSource={RelativeSource Self}}"/>
+        </DockPanel>
+        <TextBlock x:Name="CurrentText" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,12"/>
+        <ComboBox x:Name="RegionBox" MinHeight="36" VerticalContentAlignment="Center" SelectionChanged="Selection_Changed" AutomationProperties.Name="{DynamicResource net.region}">
+          <ComboBoxItem Content="{DynamicResource net.region.cn}"/>
+          <ComboBoxItem Content="{DynamicResource net.region.global}"/>
+        </ComboBox>
+        <TextBlock Text="{DynamicResource net.region.hint}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,6,0,12"/>
+        <ItemsControl x:Name="ResultsList">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border BorderBrush="{DynamicResource TextSecondaryBrush}" BorderThickness="0,0,0,0.3" Padding="0,9">
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                  <TextBlock Text="{Binding Detail}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Margin="0,12,0,0">
+      <ProgressBar x:Name="BusyProgress" Height="3" IsIndeterminate="True" Visibility="Collapsed" Margin="0,0,0,8"/>
+      <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+      <WrapPanel HorizontalAlignment="Right">
+        <Button x:Name="RestoreButton" Content="{DynamicResource net.restore}" Style="{StaticResource SecondaryButton}" Margin="0,4,8,0" IsEnabled="False" Click="Restore_Click"/>
+        <Button x:Name="TestButton" Content="{DynamicResource net.test}" Style="{StaticResource SecondaryButton}" Margin="0,4,8,0" IsEnabled="False" Click="Test_Click"/>
+        <Button x:Name="ApplyButton" Content="{DynamicResource net.apply}" Style="{StaticResource PrimaryButton}" Margin="0,4,0,0" IsEnabled="False" Click="Apply_Click"/>
+      </WrapPanel>
+    </StackPanel>
+  </Grid>
+</Window>

@@ -73,7 +73,7 @@ EN = {
     "clean.empty.group": "Click “Scan group” below to check this category",
     "recycle.info": "{0} items, occupying {1}", "recycle.empty": "The Recycle Bin is empty",
     "recycle.confirm.title": "Empty Recycle Bin?", "recycle.confirm.msg": "{0} files ({1}) will be permanently deleted. This cannot be undone.",
-    "toast.cleandone": "Cleaned — {0} freed", "toast.skipped": " ({0} skipped)", "toast.binemptied": "Recycle Bin emptied",
+    "toast.cleandone": "Cleaned — {0} freed", "toast.binemptied": "Recycle Bin emptied",
     "toast.failed": "Operation failed",
     "dlg.clean.selected.title": "Clean the selected items?", "dlg.clean.amount": "About to clean {0} of data.",
     "dlg.clean.nrules": "About to clean {0} categories, {1} in total.", "dlg.clean.confirmitems": "Items that need review:",
@@ -173,7 +173,7 @@ EN = {
     "settings.row.threads": "Scan threads", "settings.row.threads.d": "More threads = faster; use fewer on HDDs",
 
 
-    "settings.row.stats": "Anonymous usage stats", "settings.row.stats.d": "Would only report feature counts and error codes — this build never uploads anything",
+    "settings.row.stats": "Anonymous usage stats",
     "settings.row.crash": "Crash reports",
     "settings.privacy.desc": "All scan data stays on this device. This app never collects or uploads file names, paths or contents.",
     "settings.about.slogan": "Clean with clarity, optimize with confidence.", "settings.about.support": "Support & feedback",
@@ -281,7 +281,7 @@ EN = {
     "recycle.count": "{0} items", "recycle.err.empty": "Failed to empty the Recycle Bin",
     # v2.1
     "clean.skip.subitems": "{0} sub-items skipped",
-    "del.err.denied": "Access denied", "del.err.locked": "File is in use", "del.err.link": "Cannot delete link",
+
     "priv.records": " ({0} entries)", "priv.norecords": " (no entries)",
     "priv.clipboard.locked": "Clipboard is held by another program",
     "priv.runmru.note": "Run dialog (Win+R) input history", "priv.search.note": "Explorer search-box history",

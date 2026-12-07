@@ -130,9 +130,6 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.copypath">Copier le chemin</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.open">Ouvrir</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.openloc">Afficher dans le dossier</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.denied">Accès refusé</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.link">Impossible de supprimer le lien</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.locked">Fichier en cours d'utilisation</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.note">Nettoyé via le mécanisme officiel de Windows</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.uac">Droits administrateur requis — acceptez l'invite UAC</sys:String>
     <sys:String xml:space="preserve" x:Key="dlg.clean.amount">Sur le point de nettoyer {0}.</sys:String>
@@ -253,6 +250,42 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.space">Analyse du disque</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.startup">Démarrage</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.toolbox">Boîte à outils</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.adapter">Adaptateur réseau</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applied">DNS IPv4 appliqué et vérifié. Réglages originaux sauvegardés ; restaurez-les en cas de problème.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.apply">Appliquer</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applying">Application et vérification. Patientez avant de fermer…</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.automatic">Automatique</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.confirm">Changer le DNS IPv4 de « {0} » en {1} ? Sauvegarde préalable. Peut affecter l’intranet et les VPN. Droits administrateur requis.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current">Actuel : {0} · {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current.name">DNS actuel</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.description">Mesurer les DNS et restaurer les réglages</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.adapter">Lecture des adaptateurs ou test impossible. Vérifiez la connexion et actualisez.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.backup">Sauvegarde illisible ou impossible. Vérifiez les droits du dossier local et l’espace libre.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.busy">Opération réseau en cours. Réessayez plus tard.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.changed">Réseau ou DNS modifié, ou résultats expirés. Actualisez et retestez.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.elevation">Autorisation annulée ou opération refusée. Actualisez les réglages avant de réessayer ; restaurez si nécessaire.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.rollback">Échec, restauration non confirmée. Sauvegarde conservée. Reconnectez puis restaurez, ou rétablissez le DNS dans les réglages réseau Windows.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.write">Échec d’application DNS. Réglages précédents restaurés. Vérifiez l’adaptateur ou les stratégies de l’organisation.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.hint">Modifie seulement le DNS IPv4 de cet adaptateur. IPv6 reste inchangé. Mesure la fiabilité et la latence DNS, pas le débit. Intranet, VPN et DNS sécurisé du navigateur peuvent nécessiter d’autres réglages.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.keep">Le DNS actuel est le meilleur au test. Conservez-le.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.manual">Manuel</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.noadapter">Aucun adaptateur IPv4 compatible. Connectez le Wi-Fi ou Ethernet et actualisez. La restauration nécessite aussi une connexion.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.none">Aucun candidat ne réussit tous les tests. Réglages conservés. Vérifiez le réseau et réessayez.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.privacy">Tests DNS sur demande uniquement : trois domaines fixes via les DNS candidats et actuels. Les fournisseurs voient l’IP source et les domaines. Aucun fichier, historique d’usage ou requête de géolocalisation.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.ready">Choisissez un adaptateur et testez. Modification après confirmation seulement.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.recommend">Recommandé pour ce test : {0}. Toutes les requêtes réussies, latence moyenne minimale.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region">Préférence régionale</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.cn">Région : Chine continentale</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.global">Région : autres régions</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.hint">La région Windows détermine uniquement l’ordre des tests ; elle est modifiable. Seul le lancement du test envoie des requêtes fixes. Aucune géolocalisation en ligne.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore">Restaurer</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore.confirm">Restaurer le DNS IPv4 sauvegardé avant la première optimisation de « {0} » ? Remplace les réglages actuels ; droits administrateur requis.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restored">DNS IPv4 original restauré et vérifié.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.samples">{0}/{1} réussis</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.test">Tester les DNS</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.testing">Test des DNS principal et secondaire… Fermez pour annuler.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.title">Optimisation réseau</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.unreliable">Échecs détectés</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow">Le disque système n'a plus que {0} libres — pensez à nettoyer</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow.log">Rappel : moins de 10% d'espace libre sur le disque système</sys:String>
     <sys:String xml:space="preserve" x:Key="priv.clipboard.locked">Le presse-papiers est occupé par un autre programme</sys:String>
@@ -444,7 +477,8 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.lang.auto">Langue du système</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.exclude">Choisir un dossier à exclure</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.whitelist">Choisir un fichier à mettre en liste blanche</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">Les données restent locales. Versions GitHub vérifiées au démarrage, téléchargement après confirmation. Aucune donnée de fichier envoyée.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">Les données restent locales. Versions GitHub vérifiées au démarrage, téléchargement après confirmation. Aucune donnée de fichier envoyée.
+Tests DNS sur demande uniquement : trois domaines fixes via les DNS candidats et actuels. Les fournisseurs voient l’IP source et les domaines. Aucun fichier, historique d’usage ou requête de géolocalisation.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean">Nettoyage automatique</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.d">Nettoie les éléments sûrs selon la planification</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.freq">Fréquence</sys:String>
@@ -468,7 +502,6 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">Conservation en quarantaine</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">Suppression automatique après expiration</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">Statistiques anonymes</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.row.stats.d">Compteurs d'utilisation et codes d'erreur uniquement — cette version n'envoie rien</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">Thème</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads">Threads d'analyse</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads.d">Plus de threads = plus rapide ; réduisez sur HDD</sys:String>
@@ -569,7 +602,6 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.scanstopped">Analyse arrêtée</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredfail">Échec de destruction : </sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredok">Destruction des fichiers terminée</sys:String>
-    <sys:String xml:space="preserve" x:Key="toast.skipped"> ({0} ignorés)</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.themeapplied">Thème modifié</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.traymin">Réduit dans la zone de notification — clic droit sur l'icône pour quitter</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.whitelisted">Ajouté à la liste blanche — ce fichier sera ignoré</sys:String>
@@ -624,7 +656,7 @@ Irréversible !</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.shred.title">Broyeur de fichiers</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control">Panneau de configuration</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control.d">Paramètres classiques</sys:String>
-    <sys:String xml:space="preserve" x:Key="tool.win.desc">Raccourcis vers les outils système intégrés — sans risque</sys:String>
+    <sys:String xml:space="preserve" x:Key="tool.win.desc">Outils système et réglages réseau</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt">Gestionnaire de périphériques</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt.d">Matériel et pilotes</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.diskmgmt">Gestion des disques</sys:String>

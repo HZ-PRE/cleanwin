@@ -67,6 +67,10 @@ public partial class ToolboxPage : Page, IParamPage
         if (sender is Button button) SelectTool(button.Tag as string);
     }
     private void ToolBack_Click(object sender, RoutedEventArgs e) => SelectTool(null);
+    private void Network_Click(object sender, RoutedEventArgs e)
+    {
+        if (_main.CanInteract) new Windows.NetworkWindow(_main).ShowDialog();
+    }
     public void TryCancelCurrent() { _dupCts?.Cancel(); _emptyCts?.Cancel(); }
 
     // ————— 空文件夹清理 —————
@@ -925,6 +929,7 @@ public partial class ToolboxPage : Page, IParamPage
         AddTool(Services.Loc.T("tool.win.storage"), Services.Loc.T("tool.win.storage.d"), () => Process.Start(new ProcessStartInfo("ms-settings:storagesense") { UseShellExecute = true }));
         AddTool(Services.Loc.T("tool.win.power"), Services.Loc.T("tool.win.power.d"), () => ShellUtil.OpenSystemTool("powercfg.cpl"));
         AddTool(Services.Loc.T("tool.win.dns"), Services.Loc.T("tool.win.dns.d"), () => Services.QuickActions.FlushDns(_main));
+        AddTool(Services.Loc.T("net.title"), Services.Loc.T("net.description"), () => new Windows.NetworkWindow(_main).ShowDialog());
         AddTool(Services.Loc.T("tool.win.diskmgmt"), Services.Loc.T("tool.win.diskmgmt.d"), () => ShellUtil.OpenSystemTool("diskmgmt.msc"));
         AddTool(Services.Loc.T("tool.win.devmgmt"), Services.Loc.T("tool.win.devmgmt.d"), () => ShellUtil.OpenSystemTool("devmgmt.msc"));
         AddTool(Services.Loc.T("tool.win.control"), Services.Loc.T("tool.win.control.d"), () => ShellUtil.OpenSystemTool("control.exe"));

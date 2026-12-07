@@ -183,7 +183,9 @@ public sealed class DnsCacheRule : RuleBase
                     RedirectStandardOutput = true,
                 };
                 using var p = Process.Start(psi)!;
-                p.WaitForExit(15000);
+                var output = p.StandardOutput.ReadToEndAsync();
+                if (!p.WaitForExit(15000)) { p.Kill(entireProcessTree: true); throw new TimeoutException(); }
+                output.GetAwaiter().GetResult();
                 var ok = p.ExitCode == 0;
                 foreach (var item in ctx.Selected)
                     ctx.Report(item, ok ? CleanItemStatus.Success : CleanItemStatus.Failed,

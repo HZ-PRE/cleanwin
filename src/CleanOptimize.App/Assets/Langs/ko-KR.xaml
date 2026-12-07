@@ -130,9 +130,6 @@
     <sys:String xml:space="preserve" x:Key="ctx.copypath">경로 복사</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.open">열기</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.openloc">폴더에서 보기</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.denied">액세스가 거부되었습니다</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.link">링크를 삭제할 수 없습니다</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.locked">파일이 사용 중입니다</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.note">Windows 공식 메커니즘으로 정리</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.uac">관리자 권한이 필요합니다. UAC를 허용하세요</sys:String>
     <sys:String xml:space="preserve" x:Key="dlg.clean.amount">{0}의 데이터를 정리합니다.</sys:String>
@@ -253,6 +250,42 @@
     <sys:String xml:space="preserve" x:Key="nav.space">공간 분석</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.startup">시작 프로그램</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.toolbox">도구</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.adapter">네트워크 어댑터</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applied">IPv4 DNS 적용 및 확인 완료. 연결에 문제가 있으면 저장된 원래 설정으로 복원하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.apply">권장 설정 적용</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applying">적용 및 확인 중입니다. 완료 후 닫아주세요…</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.automatic">자동</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.confirm">“{0}”의 IPv4 DNS를 {1}(으)로 변경할까요? 원래 설정을 먼저 저장합니다. 사내망과 VPN에 영향을 줄 수 있으며 관리자 권한이 필요합니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current">현재: {0} · {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current.name">현재 DNS</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.description">DNS 성능 측정 및 설정 복원</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.adapter">어댑터 조회 또는 테스트 실패. 연결 확인 후 새로 고치세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.backup">원래 설정 백업을 저장하거나 읽을 수 없습니다. 데이터 폴더 권한과 여유 공간을 확인하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.busy">네트워크 작업 중입니다. 나중에 다시 시도하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.changed">네트워크 또는 DNS가 바뀌었거나 결과가 만료되었습니다. 새로 고친 후 다시 테스트하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.elevation">관리자 승인이 취소되었거나 시스템이 거부했습니다. 새로 고쳐 설정을 확인한 후 다시 시도하거나 복원하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.rollback">적용 실패 및 되돌리기 확인 실패. 백업은 유지됩니다. 다시 연결 후 복원하거나 Windows 네트워크 설정에서 DNS를 직접 복원하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.write">DNS 적용에 실패하여 작업 전 설정으로 되돌렸습니다. 어댑터 또는 조직 정책을 확인하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.hint">선택한 어댑터의 IPv4 DNS만 변경하며 IPv6는 유지합니다. DNS 성공률과 지연을 측정하며 다운로드 속도가 아닙니다. 사내망, VPN, 브라우저 보안 DNS에는 적합하지 않을 수 있습니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.keep">현재 DNS의 측정 결과가 가장 좋습니다. 유지를 권장합니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.manual">수동</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.noadapter">사용 가능한 IPv4 어댑터가 없습니다. Wi-Fi나 유선에 연결하고 새로 고치세요. 백업 복원에도 연결이 필요합니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.none">모든 테스트를 통과한 후보가 없습니다. 기존 설정을 유지합니다. 네트워크 확인 후 다시 시도하세요.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.privacy">요청 시에만 후보 및 현재 DNS에 고정 도메인 3개를 조회합니다. 제공자는 출발지 IP와 도메인을 볼 수 있습니다. 파일, 이용 기록, IP 위치 조회는 전송하지 않습니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.ready">어댑터를 선택하고 테스트하세요. 확인 후에만 설정을 변경합니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.recommend">이번 테스트 권장: {0}. 모든 조회 성공 및 최저 평균 지연입니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region">지역 설정</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.cn">지역: 중국 본토</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.global">지역: 기타</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.hint">Windows 지역 설정을 기본값으로 사용하며 테스트 순서에만 반영됩니다. 변경할 수 있습니다. 테스트 시작 시 고정 도메인만 조회하며 온라인 위치 확인은 하지 않습니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore">원래 설정 복원</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore.confirm">“{0}”의 첫 최적화 전 IPv4 DNS를 복원할까요? 현재 설정을 대체하며 관리자 권한이 필요합니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restored">원래 IPv4 DNS 복원 및 확인 완료.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.samples">{0}/{1} 성공</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.test">DNS 테스트</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.testing">기본 및 보조 DNS 테스트 중…닫으면 취소됩니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.title">네트워크 최적화</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.unreliable">일부 실패</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow">시스템 드라이브 여유가 {0}밖에 남지 않았습니다. 정리를 권장합니다</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow.log">알림: 시스템 드라이브 여유 10% 미만</sys:String>
     <sys:String xml:space="preserve" x:Key="priv.clipboard.locked">클립보드가 다른 프로그램에 점유되어 있습니다</sys:String>
@@ -444,7 +477,8 @@
     <sys:String xml:space="preserve" x:Key="settings.lang.auto">시스템 언어 따르기</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.exclude">스캔에서 제외할 폴더 선택</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.whitelist">화이트리스트에 추가할 파일 선택</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">정리 데이터는 로컬에 저장됩니다. 시작 시 GitHub 버전을 확인하고 승인 후 설치 파일을 다운로드합니다. 파일 정보는 업로드하지 않습니다.</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">정리 데이터는 로컬에 저장됩니다. 시작 시 GitHub 버전을 확인하고 승인 후 설치 파일을 다운로드합니다. 파일 정보는 업로드하지 않습니다.
+요청 시에만 후보 및 현재 DNS에 고정 도메인 3개를 조회합니다. 제공자는 출발지 IP와 도메인을 볼 수 있습니다. 파일, 이용 기록, IP 위치 조회는 전송하지 않습니다.</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean">자동 정리</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.d">임시 파일·캐시 등 안전한 항목을 주기적으로 정리</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.freq">자동 정리 주기</sys:String>
@@ -468,7 +502,6 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">격리 보관 기간</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">만료 후 자동 영구 삭제</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">익명 통계</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.row.stats.d">기능 사용 수와 오류 코드만 전송 대상. 이 빌드는 아무것도 전송하지 않습니다</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">테마</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads">스캔 스레드 수</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads.d">많을수록 빠릅니다. HDD에서는 줄이세요</sys:String>
@@ -569,7 +602,6 @@
     <sys:String xml:space="preserve" x:Key="toast.scanstopped">스캔이 중지되었습니다</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredfail">파일 완전 삭제 실패: </sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredok">파일 완전 삭제 완료</sys:String>
-    <sys:String xml:space="preserve" x:Key="toast.skipped"> ({0}개 건너뜀)</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.themeapplied">테마가 전환되었습니다</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.traymin">트레이로 최소화했습니다. 트레이 아이콘 우클릭으로 종료할 수 있습니다</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.whitelisted">화이트리스트에 추가했습니다. 스캔과 정리에서 이 파일은 건너뜁니다</sys:String>
@@ -624,7 +656,7 @@
     <sys:String xml:space="preserve" x:Key="tool.shred.title">파일 완전 삭제</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control">제어판</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control.d">클래식 시스템 설정</sys:String>
-    <sys:String xml:space="preserve" x:Key="tool.win.desc">기본 제공 시스템 도구로 바로 가기. 안전합니다</sys:String>
+    <sys:String xml:space="preserve" x:Key="tool.win.desc">시스템 도구 및 네트워크 설정</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt">장치 관리자</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt.d">하드웨어와 드라이버 관리</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.diskmgmt">디스크 관리</sys:String>

@@ -54,9 +54,7 @@ public partial class FirstRunWizard : Window
 
     private void Finish()
     {
-        FirstRunWizard_MarkWelcomed();
+        Services.FirstRunWizard.MarkWelcomed();
         Close();
     }
-
-    private void FirstRunWizard_MarkWelcomed() => Services.FirstRunWizard.MarkWelcomed();
 }

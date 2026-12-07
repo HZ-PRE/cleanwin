@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Windows;
 using CleanOptimize.Core.Store;
 
 namespace CleanOptimize.App.Services;
@@ -16,14 +15,22 @@ public static class QuickActions
                 CreateNoWindow = true,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
+                RedirectStandardError = true,
             };
-            var p = Process.Start(psi);
-            if (p != null) await p.WaitForExitAsync();
+            using var p = Process.Start(psi) ?? throw new InvalidOperationException(Loc.T("dns.err.flush"));
+            var output = p.StandardOutput.ReadToEndAsync();
+            var error = p.StandardError.ReadToEndAsync();
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+            try { await p.WaitForExitAsync(timeout.Token); }
+            catch (OperationCanceledException) { try { p.Kill(entireProcessTree: true); } catch { } throw new InvalidOperationException(Loc.T("dns.err.flush")); }
+            await Task.WhenAll(output, error);
+            if (p.ExitCode != 0) throw new InvalidOperationException(Loc.T("dns.err.flush"));
+            if (main.IsClosed) return;
             main.ShowToast(Loc.T("tool.win.dns.ok"), ToastType.Success);
         }
         catch (Exception ex)
         {
-            main.ShowToast(Loc.T("tool.win.dns.fail") + ex.Message, ToastType.Warning);
+            if (!main.IsClosed) main.ShowToast(Loc.T("tool.win.dns.fail") + ex.Message, ToastType.Warning);
         }
     }
 

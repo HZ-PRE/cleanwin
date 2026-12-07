@@ -29,7 +29,7 @@ public partial class MainWindow : Window
     internal bool CheckingUpdates { get; private set; }
     internal bool UpdateInProgress { get; private set; }
     internal event Action? UpdateStateChanged;
-    internal bool HasActiveOperations => Services.AutoCleanScheduler.Instance.IsRunning || _pages.Values.Any(page => page switch
+    internal bool HasActiveOperations => OwnedWindows.OfType<Windows.NetworkWindow>().Any(w => w.OperationActive) || Services.AutoCleanScheduler.Instance.IsRunning || _pages.Values.Any(page => page switch
     {
         SmartScanPage scan => scan.OperationActive,
         CleanSpacePage clean => clean.OperationActive,

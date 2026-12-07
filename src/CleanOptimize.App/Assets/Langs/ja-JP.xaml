@@ -130,9 +130,6 @@
     <sys:String xml:space="preserve" x:Key="ctx.copypath">パスをコピー</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.open">開く</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.openloc">フォルダーで表示</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.denied">アクセスが拒否されました</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.link">リンクを削除できません</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.locked">ファイルは使用中です</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.note">Windows の公式機構でクリーンアップ</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.uac">管理者権限が必要です。UAC を許可してください</sys:String>
     <sys:String xml:space="preserve" x:Key="dlg.clean.amount">{0} のデータを清理しようとしています。</sys:String>
@@ -253,6 +250,42 @@
     <sys:String xml:space="preserve" x:Key="nav.space">ディスク解析</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.startup">スタートアップ</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.toolbox">ツールボックス</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.adapter">ネットワークアダプター</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applied">IPv4 DNS を適用・検証しました。問題があれば保存済み設定に戻せます。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.apply">推奨を適用</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applying">適用・検証中です。完了までお待ちください…</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.automatic">自動取得</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.confirm">「{0}」の IPv4 DNS を {1} に変更しますか？元の設定を保存します。社内名や VPN に影響する可能性があります。管理者権限が必要です。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current">現在：{0} · {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current.name">現在の DNS</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.description">DNS を測定して選択・復元</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.adapter">アダプターの読込または測定に失敗しました。接続を確認して更新してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.backup">元の設定を保存・読込できません。データフォルダー権限と空き容量を確認してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.busy">ネットワーク処理中です。後で再試行してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.changed">ネットワークや DNS が変更されたか、結果が期限切れです。更新して再測定してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.elevation">管理者承認が中止されたかシステムに拒否されました。更新して設定を確認し、再試行または復元してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.rollback">適用失敗。ロールバックも確認できません。バックアップは保持しています。再接続して復元するか、Windows ネットワーク設定で手動復元してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.write">DNS を適用できず操作前の設定に戻しました。アダプターや組織のポリシーを確認してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.hint">選択アダプターの IPv4 DNS のみ変更します。IPv6 は維持。測定は名前解決の成功率と遅延で、ダウンロード速度ではありません。社内網・VPN・ブラウザーの安全な DNS には適さない場合があります。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.keep">現在の DNS が最良の測定結果です。維持を推奨します。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.manual">手動設定</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.noadapter">使用可能な IPv4 アダプターがありません。Wi-Fi または有線に接続して更新してください。復元時も接続が必要です。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.none">全測定に成功した候補がないため設定を維持します。通信を確認して再試行してください。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.privacy">DNS 測定は手動開始時のみ、候補と現在の DNS に固定の3ドメインを問い合わせます。提供者には送信元 IP とドメインが見えます。ファイル・利用記録・位置照会は送信しません。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.ready">アダプターを選び測定します。確認後にのみ設定を変更します。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.recommend">今回の推奨：{0}。全照会に成功し平均遅延が最小です。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region">地域設定</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.cn">地域：中国本土</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.global">地域：その他</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.hint">Windows の地域設定を初期値とし、測定順序にのみ反映します。変更可能です。測定開始時のみ固定ドメインを問い合わせ、位置情報は取得しません。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore">元に戻す</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore.confirm">「{0}」の初回最適化前の IPv4 DNS を復元しますか？現在の設定を置換します。管理者権限が必要です。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restored">元の IPv4 DNS を復元・検証しました。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.samples">{0}/{1} 成功</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.test">DNS を測定</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.testing">優先・代替 DNS を測定中…閉じると中止します。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.title">ネットワーク最適化</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.unreliable">一部失敗</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow">システムドライブの空きが {0} になりました。クリーンアップを検討してください</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow.log">リマインダー: システムドライブの空きが 10% 未満</sys:String>
     <sys:String xml:space="preserve" x:Key="priv.clipboard.locked">クリップボードが他のプログラムに占有されています</sys:String>
@@ -444,7 +477,8 @@
     <sys:String xml:space="preserve" x:Key="settings.lang.auto">システム言語に従う</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.exclude">スキャン対象外にするフォルダを選択</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.whitelist">ホワイトリストに追加するファイルを選択</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清掃データは端末に保存。起動時に GitHub の公開版を確認し、承認後のみダウンロードします。ファイル情報は送信しません。</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清掃データは端末に保存。起動時に GitHub の公開版を確認し、承認後のみダウンロードします。ファイル情報は送信しません。
+DNS 測定は手動開始時のみ、候補と現在の DNS に固定の3ドメインを問い合わせます。提供者には送信元 IP とドメインが見えます。ファイル・利用記録・位置照会は送信しません。</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean">自動クリーンアップ</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.d">一時ファイルやキャッシュなど安全な項目を定期清理</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.freq">自動清理の頻度</sys:String>
@@ -468,7 +502,6 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">隔離保持期間</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">期限を過ぎると自動的に完全削除</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">匿名利用統計</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.row.stats.d">機能利用回数とエラーコードのみ。このビルドでは一切送信しません</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">テーマ</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads">スキャンスレッド数</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads.d">多いほど高速。HDD では少なめを推奨</sys:String>
@@ -569,7 +602,6 @@
     <sys:String xml:space="preserve" x:Key="toast.scanstopped">スキャンを停止しました</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredfail">ファイルの完全消去に失敗：</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredok">ファイルの完全消去が完了しました</sys:String>
-    <sys:String xml:space="preserve" x:Key="toast.skipped">（{0} 件スキップ）</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.themeapplied">テーマを切り替えました</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.traymin">トレイに最小化しました。トレイアイコンを右クリックで終了できます</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.whitelisted">ホワイトリストに追加しました。スキャン・清理はこのファイルをスキップします</sys:String>
@@ -624,7 +656,7 @@
     <sys:String xml:space="preserve" x:Key="tool.shred.title">ファイルシュレッダー</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control">コントロールパネル</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control.d">従来のシステム設定</sys:String>
-    <sys:String xml:space="preserve" x:Key="tool.win.desc">標準システムツールへのショートカット。安全です</sys:String>
+    <sys:String xml:space="preserve" x:Key="tool.win.desc">システムツールとネットワーク設定</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt">デバイスマネージャー</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt.d">ハードウェアとドライバーの管理</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.diskmgmt">ディスクの管理</sys:String>

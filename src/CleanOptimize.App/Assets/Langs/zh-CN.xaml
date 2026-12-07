@@ -130,9 +130,6 @@
     <sys:String xml:space="preserve" x:Key="ctx.copypath">复制路径</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.open">打开</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.openloc">打开位置</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.denied">权限不足</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.link">无法删除链接</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.locked">文件被占用</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.note">通过系统官方机制清理</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.uac">需要管理员权限，请在 UAC 弹窗中允许</sys:String>
     <sys:String xml:space="preserve" x:Key="dlg.clean.amount">即将清理 {0} 的数据。</sys:String>
@@ -253,6 +250,42 @@
     <sys:String xml:space="preserve" x:Key="nav.space">空间分析</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.startup">启动项</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.toolbox">工具箱</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.adapter">联网网卡</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applied">已应用并校验 IPv4 DNS，原设置已备份。若网络异常，可恢复原设置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.apply">应用推荐</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applying">正在应用并校验设置，请等待完成后再关闭窗口…</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.automatic">自动获取</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.confirm">将“{0}”的 IPv4 DNS 改为 {1}？原设置会先备份。可能影响公司内网域名和 VPN；需要管理员授权。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current">当前：{0} · {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current.name">当前 DNS</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.description">根据地区与实测结果选择 DNS，支持恢复</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.adapter">无法读取网卡或完成测试。请检查网络连接后刷新重试。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.backup">无法保存或读取原设置备份。请检查本机数据目录权限和磁盘空间。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.busy">已有网络操作在进行，请稍后再试。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.changed">网络或 DNS 设置已变化，或测速结果已过期。请刷新后重新测速。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.elevation">未完成管理员授权或系统拒绝操作。请刷新检查当前设置后重试；如有异常，可恢复原设置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.rollback">应用失败，且未能确认回滚成功。原设置备份仍保留，请重新连接网卡后恢复；必要时在 Windows 网络设置中手动恢复 DNS。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.write">系统未能应用 DNS，已回滚到本次操作前的设置。请检查网卡或组织的网络策略。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.hint">仅调整所选网卡的 IPv4 DNS，IPv6 保持不变。测速比较解析成功率与延迟，不代表下载速度。公司内网、VPN 或浏览器安全 DNS 可能不适用。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.keep">当前 DNS 的实测表现最佳，建议保留。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.manual">手动设置</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.noadapter">未找到可用的 IPv4 网卡。请连接 Wi-Fi 或有线网络后刷新；恢复旧网卡设置时也需先连接。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.none">没有全部通过测试的方案，保留现有设置。请检查网络后重试。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.privacy">网络优化仅在点击测速后，向候选及当前 DNS 发送三个固定域名的解析查询。DNS 服务商可见来源 IP 与查询域名，不上传文件或使用记录，不查询 IP 地理位置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.ready">选择网卡并测速，确认后才会更改系统设置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.recommend">本次候选中推荐 {0}：全部测试成功，平均解析延迟最低。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region">地区偏好</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.cn">地区：中国大陆</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.global">地区：其他地区</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.hint">地区默认参考 Windows 区域设置，可手动调整，仅影响候选测试顺序。点击测速才发送固定域名查询，不联网定位。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore">恢复原设置</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore.confirm">恢复“{0}”第一次优化前保存的 IPv4 DNS 设置？这将替换当前设置，需要管理员授权。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restored">已恢复并校验原来的 IPv4 DNS 设置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.samples">成功 {0}/{1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.test">开始测速</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.testing">正在测试主、备用 DNS…关闭窗口可取消。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.title">网络优化</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.unreliable">未全部通过</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow">系统盘空间不足，仅剩 {0}，建议清理</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow.log">提醒：系统盘剩余空间不足 10%</sys:String>
     <sys:String xml:space="preserve" x:Key="priv.clipboard.locked">剪贴板被其他程序占用</sys:String>
@@ -444,7 +477,8 @@
     <sys:String xml:space="preserve" x:Key="settings.lang.auto">跟随系统语言</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.exclude">选择要在扫描清理中排除的目录</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.whitelist">选择要加入白名单的文件</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清理数据保存在本机。启动时仅向 GitHub 查询公开版本；确认更新后下载安装包，不上传文件名、路径或内容。</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清理数据保存在本机。启动时仅向 GitHub 查询公开版本；确认更新后下载安装包，不上传文件名、路径或内容。
+网络优化仅在点击测速后，向候选及当前 DNS 发送三个固定域名的解析查询。DNS 服务商可见来源 IP 与查询域名，不上传文件或使用记录，不查询 IP 地理位置。</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean">自动清理</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.d">按计划自动清理临时文件与缓存等安全项目</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.freq">自动清理频率</sys:String>
@@ -468,7 +502,6 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">隔离区保留时间</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">到期后自动永久删除</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">匿名使用统计</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.row.stats.d">仅上报功能使用次数与错误码，不含任何文件信息；当前版本完全不上传数据</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">主题</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads">扫描线程数</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads.d">线程越多扫描越快，但机械硬盘建议调低</sys:String>
@@ -569,7 +602,6 @@
     <sys:String xml:space="preserve" x:Key="toast.scanstopped">已停止扫描</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredfail">文件粉碎失败：</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredok">文件粉碎完成</sys:String>
-    <sys:String xml:space="preserve" x:Key="toast.skipped">（跳过 {0} 项）</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.themeapplied">主题已切换</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.traymin">已最小化到托盘，右键托盘图标可退出</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.whitelisted">已加入白名单，扫描与清理将跳过该文件</sys:String>
@@ -624,7 +656,7 @@
     <sys:String xml:space="preserve" x:Key="tool.shred.title">文件粉碎</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control">控制面板</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control.d">系统经典设置</sys:String>
-    <sys:String xml:space="preserve" x:Key="tool.win.desc">直达系统自带工具，安全无风险</sys:String>
+    <sys:String xml:space="preserve" x:Key="tool.win.desc">系统工具与网络设置，按需执行</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt">设备管理器</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt.d">管理硬件驱动</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.diskmgmt">磁盘管理</sys:String>

@@ -82,7 +82,7 @@ ZH = {
     "clean.empty.group": "点击下方「扫描本组」开始检查这一类项目",
     "recycle.info": "{0} 个项目，共占用 {1}", "recycle.empty": "回收站是空的",
     "recycle.confirm.title": "清空回收站？", "recycle.confirm.msg": "回收站中的 {0} 个文件（共 {1}）将被永久删除，无法恢复。",
-    "toast.cleandone": "清理完成，释放 {0}", "toast.skipped": "（跳过 {0} 项）", "toast.binemptied": "回收站已清空",
+    "toast.cleandone": "清理完成，释放 {0}", "toast.binemptied": "回收站已清空",
     "toast.failed": "操作失败",
     "dlg.clean.selected.title": "确认清理所选项？", "dlg.clean.amount": "即将清理 {0} 的数据。",
     "dlg.clean.nrules": "即将清理 {0} 类项目，共 {1}。", "dlg.clean.confirmitems": "包含需要确认的项目：",
@@ -179,7 +179,7 @@ ZH = {
     "settings.row.threads": "扫描线程数", "settings.row.threads.d": "线程越多扫描越快，但机械硬盘建议调低",
 
 
-    "settings.row.stats": "匿名使用统计", "settings.row.stats.d": "仅上报功能使用次数与错误码，不含任何文件信息；当前版本完全不上传数据",
+    "settings.row.stats": "匿名使用统计",
     "settings.row.crash": "崩溃报告",
     "settings.privacy.desc": "扫描数据全部保存在本地。本应用不收集、不上传任何文件名、路径与内容。",
     "settings.about.slogan": "清得明白，优化得安心。", "settings.about.support": "支持与反馈",
@@ -298,7 +298,7 @@ ZH = {
     "recycle.count": "{0} 个项目", "recycle.err.empty": "清空回收站失败",
     # ===== v2.1 追加 =====
     "clean.skip.subitems": "{0} 个子项被跳过",
-    "del.err.denied": "权限不足", "del.err.locked": "文件被占用", "del.err.link": "无法删除链接",
+
     "priv.records": "（{0} 条记录）", "priv.norecords": "（无记录）",
     "priv.clipboard.locked": "剪贴板被其他程序占用",
     "priv.runmru.note": "Win+R 运行窗口的输入历史", "priv.search.note": "资源管理器搜索框的历史关键词",
@@ -362,6 +362,11 @@ LANGS = {
 from lang_data_ui import UI_STRINGS
 for code, strings in UI_STRINGS.items():
     LANGS[code].update(strings)
+
+from lang_data_network import ROWS as NETWORK_ROWS
+for index, code in enumerate(['zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'es-ES', 'de-DE']):
+    LANGS[code].update({key: values[index] for key, values in NETWORK_ROWS.items()})
+    LANGS[code]['settings.privacy.desc'] += '\n' + LANGS[code]['net.privacy']
 
 TW_PHRASES = [("浏览器", "瀏覽器"), ("缓存", "快取"), ("视频", "影片"), ("文件", "檔案"),
               ("日志", "日誌"), ("磁盘", "磁碟"), ("网络", "網路"), ("软件", "軟體"), ("优化", "優化")]

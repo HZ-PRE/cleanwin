@@ -2,10 +2,11 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $source = Get-ChildItem -LiteralPath (Join-Path $root 'src') -Filter '*.cs' -Recurse -File |
     Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' }
-# Runtime networking is restricted to the explicitly enabled GitHub update service.
+# Networking: GitHub updates and explicit, fixed DNS probes only.
 $forbidden = 'System\.Net\.(Http|Sockets)|\b(HttpClient|WebClient|WebRequest|TcpClient|UdpClient)\b|https?://|Invoke-WebRequest|Invoke-RestMethod|curl\.exe|wget\.exe'
 $updateFiles = @('UpdateService.cs', 'UpdateDownloads.cs') | ForEach-Object { Join-Path $root "src\CleanOptimize.App\Services\$_" }
-$hits = @($source | Where-Object { $_.FullName -notin $updateFiles } | Select-String -Pattern $forbidden)
+$dnsFile = Join-Path $root 'src\CleanOptimize.Core\Networking\DnsProbe.cs'
+$hits = @($source | Where-Object { $_.FullName -notin ($updateFiles + @($dnsFile)) } | Select-String -Pattern $forbidden)
 if ($hits.Count) { $hits | ForEach-Object { Write-Host $_ }; throw '发现禁止的运行时联网入口' }
 $allowedUrls = @('https://api.github.com/repos/HZ-PRE/cleanwin/releases/latest', 'https://github.com/HZ-PRE/cleanwin/releases/download/')
 foreach ($file in $updateFiles) {
@@ -14,6 +15,21 @@ foreach ($file in $updateFiles) {
         if ($match.Value -notin $allowedUrls) { throw "更新服务出现未允许的地址: $($match.Value)" }
     }
     if ($code -match '\b(PostAsync|PutAsync|DeleteAsync|PostAsJsonAsync)\b|HttpMethod\.(Post|Put|Delete|Patch)|AllowAutoRedirect\s*=\s*true|UseCookies\s*=\s*true') { throw '更新服务出现上传或不受控重定向。' }
+}
+
+$dnsCode = Get-Content -LiteralPath $dnsFile -Raw
+if ($dnsCode -match 'https?://|\b(HttpClient|WebClient|WebRequest|TcpClient)\b|System\.Net\.Http|Process\.Start|File\.|Registry\.') {
+    throw 'DNS 探测不得包含 HTTP、进程执行或读取文件/注册表。'
+}
+if ($dnsCode -notmatch 'client\.Connect\(IPAddress\.Parse\(server\), 53\)' -or
+    $dnsCode -notmatch 'Domains\.Contains\(domain\)' -or
+    $dnsCode -notmatch 'CancelAfter\(TimeSpan\.FromMilliseconds\(1200\)\)') {
+    throw 'DNS 探测必须限制查询域名、53 端口和超时。'
+}
+$domainLine = [regex]::Match($dnsCode, 'Domains = \[(.*?)\];').Groups[1].Value
+$domains = @([regex]::Matches($domainLine, '"([^"]+)"') | ForEach-Object { $_.Groups[1].Value })
+if (@(Compare-Object @('www.microsoft.com', 'www.baidu.com', 'www.wikipedia.org') $domains).Count) {
+    throw 'DNS 探测域名不在允许列表中。'
 }
 
 $langs = Get-ChildItem (Join-Path $root 'src\CleanOptimize.App\Assets\Langs\*.xaml')
@@ -26,7 +42,7 @@ foreach ($file in $langs) {
     if ($null -eq $reference) { $reference = $keys }
     if (@(Compare-Object $reference $keys).Count) { throw "语言资源不完整: $($file.Name)" }
 }
-Write-Host "联网入口门禁通过（仅 GitHub 更新）；$($langs.Count) 种语言、每种 $($reference.Count) 项资源一致。"
+Write-Host "联网入口门禁通过（GitHub 更新 / 用户主动 DNS 测速）；$($langs.Count) 种语言、每种 $($reference.Count) 项资源一致。"
 
 # Check literal localization references as well as equality between generated dictionaries.
 # Constructed rule/maintenance keys are covered by WPF self-tests.

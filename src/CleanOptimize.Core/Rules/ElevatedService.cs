@@ -15,7 +15,7 @@ public sealed class ElevatedResult
 
 /// <summary>
 /// 按需提权：主界面进程保持普通权限，仅在需要时拉起带 UAC 的自身实例执行
-/// 白名单内的管理任务（清传递优化缓存 / 刷新 DNS / 修改 HKLM 启动项 / 计划任务开关）。
+/// 白名单内的管理任务（清传递优化缓存 / 配置 DNS / 修改 HKLM 启动项 / 计划任务开关）。
 /// 结果通过 %TEMP% 下的结果文件回传。
 /// </summary>
 public static class ElevatedService
@@ -26,13 +26,18 @@ public static class ElevatedService
         return new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
     }
 
-    public static async Task<bool> RunTaskAsync(string taskId, string argsJson)
+    public static async Task<bool> RunTaskAsync(string taskId, string argsJson) =>
+        (await RunTaskWithResultAsync(taskId, argsJson)).Ok;
+
+    public static async Task<ElevatedResult> RunTaskWithResultAsync(string taskId, string argsJson)
     {
+        var failure = new ElevatedResult { TaskId = taskId };
+        string? resultFile = null;
         try
         {
             var exe = Environment.ProcessPath;
-            if (string.IsNullOrEmpty(exe)) return false;
-            var resultFile = Path.Combine(Path.GetTempPath(), $"CleanOptimize_elev_{Guid.NewGuid():N}.json");
+            if (string.IsNullOrEmpty(exe)) return failure;
+            resultFile = Path.Combine(Path.GetTempPath(), $"CleanOptimize_elev_{Guid.NewGuid():N}.json");
             var psi = new ProcessStartInfo(exe)
             {
                 Verb = "runas",
@@ -42,29 +47,25 @@ public static class ElevatedService
             };
             foreach (var argument in new[] { "--elevated", taskId, argsJson, resultFile }) psi.ArgumentList.Add(argument);
             using var p = Process.Start(psi);
-            if (p == null) return false;
+            if (p == null) return failure;
 
-            // 等待结果文件（最多 90 秒）
-            for (int i = 0; i < 900; i++)
-            {
-                if (File.Exists(resultFile)) break;
-                await Task.Delay(100);
-                if (i == 899) return false;
-            }
-            await Task.Delay(200);
+            // Tasks have bounded subprocesses; allow DNS rollback to finish before reading the result.
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(150));
+            await p.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+            if (!File.Exists(resultFile)) return failure;
             var json = File.ReadAllText(resultFile);
-            try { File.Delete(resultFile); } catch { }
             var result = JsonSerializer.Deserialize<ElevatedResult>(json);
-            return result?.Ok == true;
+            return result?.TaskId == taskId ? result : failure;
         }
         catch (System.ComponentModel.Win32Exception)
         {
-            return false; // 用户取消 UAC
+            return failure; // 用户取消 UAC
         }
         catch
         {
-            return false;
+            return failure;
         }
+        finally { try { if (resultFile != null) File.Delete(resultFile); } catch { } }
     }
 
     /// <summary>被提权实例调用：执行任务并写出结果。白名单之外的任务一律拒绝。</summary>
@@ -79,6 +80,15 @@ public static class ElevatedService
 
             switch (taskId)
             {
+                case "configure-dns":
+                {
+                    if (argsJson.Length > 8192) throw new ArgumentException();
+                    var request = JsonSerializer.Deserialize<Networking.DnsChangeRequest>(argsJson)!;
+                    var applied = Networking.WindowsDnsPlatform.Execute(request);
+                    result.Ok = applied.Ok;
+                    result.Message = applied.Error;
+                    break;
+                }
                 case "clear-do-cache":
                 {
                     var psi = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
@@ -123,14 +133,6 @@ public static class ElevatedService
                     using var p = Process.Start(psi)!;
                     if (!p.WaitForExit(30000)) { p.Kill(); throw new TimeoutException(); }
                     result.Ok = p.ExitCode == 0;
-                    break;
-                }
-                case "clean-windows-temp":
-                {
-                    var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp");
-                    var (ok, fail, _) = FileUtil.DeleteDirectoryChildren(dir);
-                    result.Ok = ok > 0;
-                    result.Message = $"ok={ok},fail={fail}";
                     break;
                 }
                 default:

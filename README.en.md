@@ -34,6 +34,8 @@ Start with a scan, review the items, risks, and effects, then confirm cleanup. A
 
 ## Features
 
+**Network optimization** is available under Toolbox → Windows tools. Choose an adapter and test AliDNS, DNSPod, Cloudflare, Google, Quad9 and the current DNS. An editable Windows region hint changes test order; recommendations use successful queries and average latency, not promised download speed. After confirmation and administrator approval, only the selected adapter’s IPv4 DNS changes. IPv6 is retained and original settings are backed up for restoration. Corporate networks, VPNs and browser secure DNS may require different settings.
+
 | Module | Main features |
 |---|---|
 | Home | Health score, scan summary, CPU and memory monitoring, disk capacity, drive selection, quick cleanup, and recent activity |
@@ -61,6 +63,8 @@ Shortcuts: `Ctrl+K` opens the command palette, `Ctrl+1` through `Ctrl+8` switch 
 Settings, history, and quarantine data are stored in `%LOCALAPPDATA%\CleanOptimize`. Uninstalling the app preserves this data so quarantined files can be reviewed and restored after reinstalling.
 
 Anonymous statistics and crash reporting options remain present, but uploads are disabled in the current version. Usage records, file names, paths, and file contents are not uploaded. The updater requests public release information from GitHub and downloads update files after confirmation; local scanning and cleanup work offline.
+
+Only starting a DNS test sends UDP port 53 queries for `www.microsoft.com`, `www.baidu.com` and `www.wikipedia.org` to candidate and current DNS servers. Providers see the source IP and queried domains; no personal files, device identifiers, usage records or IP geolocation requests are sent. Original DNS settings are stored locally in the data folder’s `DnsBackup` subfolder. Failed changes attempt rollback; if rollback fails, use Restore original or Windows network settings.
 
 ## Checking for updates
 

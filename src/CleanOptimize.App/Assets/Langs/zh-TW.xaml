@@ -130,9 +130,6 @@
     <sys:String xml:space="preserve" x:Key="ctx.copypath">复制路径</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.open">打开</sys:String>
     <sys:String xml:space="preserve" x:Key="ctx.openloc">打开位置</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.denied">权限不足</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.link">无法删除链接</sys:String>
-    <sys:String xml:space="preserve" x:Key="del.err.locked">文件被占用</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.note">通过系统官方机制清理</sys:String>
     <sys:String xml:space="preserve" x:Key="deliveryopt.uac">需要管理员权限，请在 UAC 弹窗中允许</sys:String>
     <sys:String xml:space="preserve" x:Key="dlg.clean.amount">即將清理 {0} 的資料。</sys:String>
@@ -253,6 +250,42 @@
     <sys:String xml:space="preserve" x:Key="nav.space">空間分析</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.startup">啟動項</sys:String>
     <sys:String xml:space="preserve" x:Key="nav.toolbox">工具箱</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.adapter">連網網卡</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applied">已套用並驗證 IPv4 DNS，原設定已備份。若異常可還原。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.apply">套用建議</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.applying">正在套用並驗證，請完成後再關閉視窗…</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.automatic">自動取得</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.confirm">將「{0}」IPv4 DNS 改為 {1}？先備份原設定。可能影響公司內網與 VPN，需要管理員授權。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current">目前：{0} · {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.current.name">目前 DNS</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.description">依地區與實測選擇 DNS，可還原</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.adapter">無法讀取網卡或完成測試。請檢查連線後重新整理。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.backup">無法保存或讀取備份。請檢查本機資料目錄權限與磁碟空間。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.busy">已有網路操作進行中，請稍後再試。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.changed">網路或 DNS 已變更，或測試已過期。請重新整理後再測試。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.elevation">未完成管理員授權或系統拒絕操作。請重新整理檢查設定後再試，異常時可還原。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.rollback">套用失敗，無法確認回復成功。備份仍保留，請重新連線後還原；必要時在 Windows 網路設定手動還原 DNS。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.error.write">系統無法套用 DNS，已回復本次操作前設定。請檢查網卡或組織網路原則。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.hint">僅調整所選網卡的 IPv4 DNS，IPv6 不變。測試比較解析成功率與延遲，不代表下載速度。公司內網、VPN 或瀏覽器安全 DNS 可能不適用。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.keep">目前 DNS 實測最佳，建議保留。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.manual">手動設定</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.noadapter">找不到可用 IPv4 網卡。請連接 Wi-Fi 或有線網路後重新整理；還原舊網卡也須先連線。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.none">沒有全部通過的方案，保留現有設定。請檢查網路後再試。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.privacy">網路優化僅在點擊測試後，向候選及目前 DNS 查詢三個固定網域。服務商可見來源 IP 與網域，不上傳檔案或使用記錄，不查詢 IP 位置。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.ready">選擇網卡並測試，確認後才更改系統設定。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.recommend">本次候選建議 {0}：測試全數成功，平均解析延遲最低。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region">地區偏好</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.cn">地區：中國大陸</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.global">地區：其他地區</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.region.hint">地區參考 Windows 區域設定，可手動調整，僅影響測試順序。點擊測試才送出固定網域查詢，不連網定位。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore">還原原設定</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restore.confirm">還原「{0}」首次優化前的 IPv4 DNS 設定？將取代目前設定，需要管理員授權。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.restored">已還原並驗證原 IPv4 DNS 設定。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.samples">成功 {0}/{1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.test">開始測試</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.testing">正在測試主要與備用 DNS…關閉視窗可取消。</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.title">網路優化</sys:String>
+    <sys:String xml:space="preserve" x:Key="net.unreliable">未全部通過</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow">系统盘空间不足，仅剩 {0}，建议清理</sys:String>
     <sys:String xml:space="preserve" x:Key="notify.disklow.log">提醒：系统盘剩余空间不足 10%</sys:String>
     <sys:String xml:space="preserve" x:Key="priv.clipboard.locked">剪贴板被其他程序占用</sys:String>
@@ -444,7 +477,8 @@
     <sys:String xml:space="preserve" x:Key="settings.lang.auto">跟隨系統語言</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.exclude">選擇要在掃描清理中排除的目錄</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.pick.whitelist">選擇要加入白名單的檔案</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清理資料儲存於本機。啟動時僅向 GitHub 查詢公開版本；確認後下載安裝包，不上傳檔名、路徑或內容。</sys:String>
+    <sys:String xml:space="preserve" x:Key="settings.privacy.desc">清理資料儲存於本機。啟動時僅向 GitHub 查詢公開版本；確認後下載安裝包，不上傳檔名、路徑或內容。
+網路優化僅在點擊測試後，向候選及目前 DNS 查詢三個固定網域。服務商可見來源 IP 與網域，不上傳檔案或使用記錄，不查詢 IP 位置。</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean">自動清理</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.d">按排程自動清理暫存檔與快取等安全項目</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.autoclean.freq">自動清理頻率</sys:String>
@@ -468,7 +502,6 @@
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days">隔離區保留時間</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.quarantine.days.d">到期後自動永久刪除</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.stats">匿名使用統計</sys:String>
-    <sys:String xml:space="preserve" x:Key="settings.row.stats.d">僅上報功能使用次數與錯誤碼，不含任何檔案資訊；目前版本完全不上傳資料</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.theme">主題</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads">掃描執行緒數</sys:String>
     <sys:String xml:space="preserve" x:Key="settings.row.threads.d">執行緒越多掃描越快，但機械硬碟建議調低</sys:String>
@@ -569,7 +602,6 @@
     <sys:String xml:space="preserve" x:Key="toast.scanstopped">已停止掃描</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredfail">檔案粉碎失敗：</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.shredok">檔案粉碎完成</sys:String>
-    <sys:String xml:space="preserve" x:Key="toast.skipped">（跳過 {0} 項）</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.themeapplied">主题已切换</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.traymin">已最小化到系統列，右鍵系統列圖示可結束</sys:String>
     <sys:String xml:space="preserve" x:Key="toast.whitelisted">已加入白名單，掃描與清理將跳過該檔案</sys:String>
@@ -624,7 +656,7 @@
     <sys:String xml:space="preserve" x:Key="tool.shred.title">檔案粉碎</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control">控制台</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.control.d">系統經典設定</sys:String>
-    <sys:String xml:space="preserve" x:Key="tool.win.desc">直達系統自帶工具，安全無風險</sys:String>
+    <sys:String xml:space="preserve" x:Key="tool.win.desc">系統工具與網路設定，按需執行</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt">裝置管理員</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.devmgmt.d">管理硬體驅動</sys:String>
     <sys:String xml:space="preserve" x:Key="tool.win.diskmgmt">磁碟管理</sys:String>

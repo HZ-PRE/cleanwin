@@ -25,6 +25,7 @@ internal static class AppSelfTest
         }
         Application.Current.ShutdownMode = ShutdownMode.OnExplicitShutdown;
         Loc.SetLanguage("zh-CN");
+        Check("网络优化八语言双主题布局、确认取消、应用恢复与关闭取消测速", NetworkWindowTests.Verify);
         Check("托盘八语言双主题布局、自动清理状态同步与菜单释放", TrayMenuTests.Verify);
         Check("未清理明细八语言双主题、计数、千条虚拟化和状态重置", CleanupIssueTests.FailureDetails);
         Check("空间分析长名称长路径保持回收按钮可见及详情滚动", CleanupIssueTests.LongFileActions);

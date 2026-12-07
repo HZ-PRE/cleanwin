@@ -67,7 +67,7 @@ FR = {
     "clean.empty.group": "Cliquez sur « Analyser ce groupe » ci-dessous",
     "recycle.info": "{0} éléments, {1}", "recycle.empty": "La corbeille est vide",
     "recycle.confirm.title": "Vider la corbeille ?", "recycle.confirm.msg": "{0} fichiers ({1}) seront définitivement supprimés. Irréversible.",
-    "toast.cleandone": "Nettoyage terminé — {0} libérés", "toast.skipped": " ({0} ignorés)", "toast.binemptied": "Corbeille vidée",
+    "toast.cleandone": "Nettoyage terminé — {0} libérés", "toast.binemptied": "Corbeille vidée",
     "toast.failed": "Échec de l'opération",
     "dlg.clean.selected.title": "Nettoyer les éléments sélectionnés ?", "dlg.clean.amount": "Sur le point de nettoyer {0}.",
     "dlg.clean.nrules": "Nettoyage de {0} catégories, {1} au total.", "dlg.clean.confirmitems": "Éléments à vérifier :",
@@ -159,7 +159,7 @@ FR = {
     "settings.row.threads": "Threads d'analyse", "settings.row.threads.d": "Plus de threads = plus rapide ; réduisez sur HDD",
 
 
-    "settings.row.stats": "Statistiques anonymes", "settings.row.stats.d": "Compteurs d'utilisation et codes d'erreur uniquement — cette version n'envoie rien",
+    "settings.row.stats": "Statistiques anonymes",
     "settings.row.crash": "Rapports de plantage",
     "settings.privacy.desc": "Toutes les données d'analyse restent sur cet appareil. Aucun nom de fichier, chemin ou contenu n'est collecté ou envoyé.",
     "settings.about.slogan": "Nettoyer clairement, optimiser sereinement.", "settings.about.support": "Support & retours",
@@ -265,7 +265,7 @@ FR = {
     "recycle.count": "{0} éléments", "recycle.err.empty": "Impossible de vider la corbeille",
     # v2.1
     "clean.skip.subitems": "{0} sous-éléments ignorés",
-    "del.err.denied": "Accès refusé", "del.err.locked": "Fichier en cours d'utilisation", "del.err.link": "Impossible de supprimer le lien",
+
     "priv.records": " ({0} entrées)", "priv.norecords": " (aucune entrée)",
     "priv.clipboard.locked": "Le presse-papiers est occupé par un autre programme",
     "priv.runmru.note": "Historique de saisie de Exécuter (Win+R)", "priv.search.note": "Historique de recherche de l'Explorateur",
@@ -363,7 +363,7 @@ ES = {
     "clean.empty.group": "Pulsa «Escanear grupo» abajo para revisar esta categoría",
     "recycle.info": "{0} elementos, {1}", "recycle.empty": "La papelera está vacía",
     "recycle.confirm.title": "¿Vaciar la papelera?", "recycle.confirm.msg": "{0} archivos ({1}) se eliminarán definitivamente. No se puede deshacer.",
-    "toast.cleandone": "Limpieza completada: {0} liberados", "toast.skipped": " ({0} omitidos)", "toast.binemptied": "Papelera vaciada",
+    "toast.cleandone": "Limpieza completada: {0} liberados", "toast.binemptied": "Papelera vaciada",
     "toast.failed": "Error en la operación",
     "dlg.clean.selected.title": "¿Limpiar los elementos seleccionados?", "dlg.clean.amount": "A punto de limpiar {0} de datos.",
     "dlg.clean.nrules": "Se limpiarán {0} categorías, {1} en total.", "dlg.clean.confirmitems": "Elementos que requieren confirmación:",
@@ -456,7 +456,7 @@ ES = {
     "settings.row.threads": "Subprocesos de análisis", "settings.row.threads.d": "Más subprocesos = más rápido; reduce en HDD",
 
 
-    "settings.row.stats": "Estadísticas anónimas", "settings.row.stats.d": "Solo recuentos y códigos de error; esta versión no envía nada",
+    "settings.row.stats": "Estadísticas anónimas",
     "settings.row.crash": "Informes de fallos",
     "settings.privacy.desc": "Todos los datos de análisis se quedan en este equipo. Nunca se recopilan ni envían nombres, rutas ni contenidos.",
     "settings.about.slogan": "Limpiar con claridad, optimizar con tranquilidad.", "settings.about.support": "Soporte y comentarios",
@@ -562,7 +562,7 @@ ES = {
     "recycle.count": "{0} elementos", "recycle.err.empty": "No se pudo vaciar la papelera",
     # v2.1
     "clean.skip.subitems": "{0} subelementos omitidos",
-    "del.err.denied": "Acceso denegado", "del.err.locked": "Archivo en uso", "del.err.link": "No se pudo eliminar el enlace",
+
     "priv.records": " ({0} entradas)", "priv.norecords": " (sin entradas)",
     "priv.clipboard.locked": "El portapapeles está ocupado por otro programa",
     "priv.runmru.note": "Historial del cuadro Ejecutar (Win+R)", "priv.search.note": "Historial de búsqueda del Explorador",
@@ -660,7 +660,7 @@ DE = {
     "clean.empty.group": "Klicke unten auf „Gruppe scannen“, um diese Kategorie zu prüfen",
     "recycle.info": "{0} Elemente, {1}", "recycle.empty": "Der Papierkorb ist leer",
     "recycle.confirm.title": "Papierkorb leeren?", "recycle.confirm.msg": "{0} Dateien ({1}) werden endgültig gelöscht. Nicht wiederherstellbar.",
-    "toast.cleandone": "Bereinigung abgeschlossen — {0} freigegeben", "toast.skipped": " ({0} übersprungen)", "toast.binemptied": "Papierkorb geleert",
+    "toast.cleandone": "Bereinigung abgeschlossen — {0} freigegeben", "toast.binemptied": "Papierkorb geleert",
     "toast.failed": "Vorgang fehlgeschlagen",
     "dlg.clean.selected.title": "Auswahl bereinigen?", "dlg.clean.amount": "{0} an Daten werden bereinigt.",
     "dlg.clean.nrules": "{0} Kategorien mit insgesamt {1} werden bereinigt.", "dlg.clean.confirmitems": "Zu prüfende Elemente:",
@@ -753,7 +753,7 @@ DE = {
     "settings.row.threads": "Scan-Threads", "settings.row.threads.d": "Mehr Threads = schneller; bei HDDs niedriger einstellen",
 
 
-    "settings.row.stats": "Anonyme Nutzungsstatistiken", "settings.row.stats.d": "Würde nur Nutzungszähler und Fehlercodes melden — dieser Build sendet nie etwas",
+    "settings.row.stats": "Anonyme Nutzungsstatistiken",
     "settings.row.crash": "Absturzberichte",
     "settings.privacy.desc": "Alle Scandaten bleiben auf diesem Gerät. Diese App sammelt oder sendet niemals Dateinamen, Pfade oder Inhalte.",
     "settings.about.slogan": "Klar bereinigen, sorgenfrei optimieren.", "settings.about.support": "Support & Feedback",
@@ -866,7 +866,7 @@ DE = {
     "recycle.count": "{0} Elemente", "recycle.err.empty": "Papierkorb konnte nicht geleert werden",
     # v2.1
     "clean.skip.subitems": "{0} Unterelemente übersprungen",
-    "del.err.denied": "Zugriff verweigert", "del.err.locked": "Datei wird verwendet", "del.err.link": "Link kann nicht gelöscht werden",
+
     "priv.records": " ({0} Einträge)", "priv.norecords": " (keine Einträge)",
     "priv.clipboard.locked": "Die Zwischenablage wird von einem anderen Programm belegt",
     "priv.runmru.note": "Eingabeverlauf von Ausführen (Win+R)", "priv.search.note": "Suchverlauf des Explorers",

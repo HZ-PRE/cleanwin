@@ -67,7 +67,7 @@ JA = {
     "clean.empty.group": "下の「このグループをスキャン」でチェックを開始",
     "recycle.info": "{0} 項目、合計 {1}", "recycle.empty": "ごみ箱は空です",
     "recycle.confirm.title": "ごみ箱を空にしますか？", "recycle.confirm.msg": "ごみ箱の {0} 個のファイル（{1}）は完全に削除され、復元できません。",
-    "toast.cleandone": "クリーンアップ完了。{0} を解放", "toast.skipped": "（{0} 件スキップ）", "toast.binemptied": "ごみ箱を空にしました",
+    "toast.cleandone": "クリーンアップ完了。{0} を解放", "toast.binemptied": "ごみ箱を空にしました",
     "toast.failed": "操作に失敗しました",
     "dlg.clean.selected.title": "選択した項目をクリーンアップしますか？", "dlg.clean.amount": "{0} のデータを清理しようとしています。",
     "dlg.clean.nrules": "{0} カテゴリ、合計 {1} を清理します。", "dlg.clean.confirmitems": "確認が必要な項目：",
@@ -160,7 +160,7 @@ JA = {
     "settings.row.threads": "スキャンスレッド数", "settings.row.threads.d": "多いほど高速。HDD では少なめを推奨",
 
 
-    "settings.row.stats": "匿名利用統計", "settings.row.stats.d": "機能利用回数とエラーコードのみ。このビルドでは一切送信しません",
+    "settings.row.stats": "匿名利用統計",
     "settings.row.crash": "クラッシュレポート",
     "settings.privacy.desc": "スキャンデータはすべてこの端末に保存されます。ファイル名・パス・内容を収集・送信することはありません。",
     "settings.about.slogan": "明快に清理、安心して最適化。", "settings.about.support": "サポートとフィードバック",
@@ -266,7 +266,7 @@ JA = {
     "recycle.count": "{0} 件", "recycle.err.empty": "ごみ箱を空にできませんでした",
     # v2.1
     "clean.skip.subitems": "{0} 件のサブ項目をスキップ",
-    "del.err.denied": "アクセスが拒否されました", "del.err.locked": "ファイルは使用中です", "del.err.link": "リンクを削除できません",
+
     "priv.records": "（{0} 件）", "priv.norecords": "（記録なし）",
     "priv.clipboard.locked": "クリップボードが他のプログラムに占有されています",
     "priv.runmru.note": "Win+R の入力履歴", "priv.search.note": "エクスプローラーの検索履歴",
@@ -364,7 +364,7 @@ KO = {
     "clean.empty.group": "아래의 「이 그룹 스캔」을 눌러 확인을 시작하세요",
     "recycle.info": "{0}개 항목, {1} 사용", "recycle.empty": "휴지통이 비어 있습니다",
     "recycle.confirm.title": "휴지통을 비울까요?", "recycle.confirm.msg": "휴지통의 {0}개 파일({1})이 영구 삭제되며 복원할 수 없습니다.",
-    "toast.cleandone": "정리 완료 — {0} 확보", "toast.skipped": " ({0}개 건너뜀)", "toast.binemptied": "휴지통을 비웠습니다",
+    "toast.cleandone": "정리 완료 — {0} 확보", "toast.binemptied": "휴지통을 비웠습니다",
     "toast.failed": "작업 실패",
     "dlg.clean.selected.title": "선택한 항목을 정리할까요?", "dlg.clean.amount": "{0}의 데이터를 정리합니다.",
     "dlg.clean.nrules": "{0}개 카테고리, 총 {1}을 정리합니다.", "dlg.clean.confirmitems": "확인이 필요한 항목:",
@@ -457,7 +457,7 @@ KO = {
     "settings.row.threads": "스캔 스레드 수", "settings.row.threads.d": "많을수록 빠릅니다. HDD에서는 줄이세요",
 
 
-    "settings.row.stats": "익명 통계", "settings.row.stats.d": "기능 사용 수와 오류 코드만 전송 대상. 이 빌드는 아무것도 전송하지 않습니다",
+    "settings.row.stats": "익명 통계",
     "settings.row.crash": "크래시 리포트",
     "settings.privacy.desc": "모든 스캔 데이터는 이 PC에만 저장됩니다. 파일명·경로·내용을 수집하거나 전송하지 않습니다.",
     "settings.about.slogan": "명확하게 정리, 안심하고 최적화.", "settings.about.support": "지원 및 피드백",
@@ -570,7 +570,7 @@ KO = {
     "recycle.count": "{0}개 항목", "recycle.err.empty": "휴지통을 비우지 못했습니다",
     # v2.1
     "clean.skip.subitems": "하위 항목 {0}개 건너뜀",
-    "del.err.denied": "액세스가 거부되었습니다", "del.err.locked": "파일이 사용 중입니다", "del.err.link": "링크를 삭제할 수 없습니다",
+
     "priv.records": "({0}개 기록)", "priv.norecords": "(기록 없음)",
     "priv.clipboard.locked": "클립보드가 다른 프로그램에 점유되어 있습니다",
     "priv.runmru.note": "Win+R 실행 창 입력 기록", "priv.search.note": "탐색기 검색 기록",
