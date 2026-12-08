@@ -4,7 +4,11 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <CoreAssembly Condition="'$(CoreAssembly)' == ''">../../src/CleanOptimize.Core/bin/Release/net8.0-windows/CleanOptimize.Core.dll</CoreAssembly>
   </PropertyGroup>
-  <ItemGroup><Reference Include="CleanOptimize.Core"><HintPath>$(CoreAssembly)</HintPath></Reference></ItemGroup>
+  <ItemGroup Condition="'$(CoreAssembly)' == ''">
+    <ProjectReference Include="../../src/CleanOptimize.Core/CleanOptimize.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(CoreAssembly)' != ''">
+    <Reference Include="CleanOptimize.Core"><HintPath>$(CoreAssembly)</HintPath></Reference>
+  </ItemGroup>
 </Project>

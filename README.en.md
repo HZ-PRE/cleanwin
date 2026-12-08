@@ -34,6 +34,10 @@ Start with a scan, review the items, risks, and effects, then confirm cleanup. A
 
 ## Features
 
+Cache scans now discover additional browser profiles, Opera root profiles and versioned app directories. Added coverage includes Vivaldi, Chromium, Opera GX, DingTalk, Lark, WeCom, Tencent Meeting / Zoom, Cursor, Windsurf, VSCodium, music clients, VLC and game launcher cache/log locations. Unknown layouts are skipped instead of guessed through a whole-disk search.
+
+Cleanup selects individual files, preserves directory structures, recent files and exclusions, and deduplicates overlapping rules. Running apps and files changed after scanning are skipped. Offline web/media caches and dependency caches require confirmation. Office document upload caches are excluded; only old diagnostic logs are scanned. System logs, crash reports and update downloads retain the latest seven days. Update files are skipped when services are active, a restart is pending or status is unknown. Optional Windows component maintenance uses the official servicing tool, requires administrator approval and does not estimate freed space.
+
 **Network optimization** is available under Toolbox → Windows tools. Choose an adapter and test AliDNS, DNSPod, Cloudflare, Google, Quad9 and the current DNS. An editable Windows region hint changes test order; recommendations use successful queries and average latency, not promised download speed. After confirmation and administrator approval, only the selected adapter’s IPv4 DNS changes. IPv6 is retained and original settings are backed up for restoration. Corporate networks, VPNs and browser secure DNS may require different settings.
 
 | Module | Main features |

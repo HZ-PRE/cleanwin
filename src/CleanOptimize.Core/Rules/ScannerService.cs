@@ -15,12 +15,12 @@ public sealed class RuleCatalog
         var list = new List<IScanRule>
         {
             new UserTempRule(),
-            new CustomFoldersRule(),
             new WindowsTempRule(),
             new ErrorReportsRule(),
             new ThumbnailCacheRule(),
             new ShaderCacheRule(),
             new WindowsLogsRule(),
+            new ComponentCleanupRule(),
             new UpdateCacheRule(),
             new DeliveryOptimizationRule(),
             new RecycleBinRule(),
@@ -32,6 +32,14 @@ public sealed class RuleCatalog
                 @"%LOCALAPPDATA%\BraveSoftware\Brave-Browser\User Data", "brave.exe"),
             new BrowserCacheRule("opera_cache", "Opera",
                 @"%LOCALAPPDATA%\Opera Software\Opera Stable", "opera.exe"),
+            new BrowserCacheRule("opera_roaming_cache", "Opera (Roaming)",
+                @"%APPDATA%\Opera Software\Opera Stable", "opera.exe"),
+            new BrowserCacheRule("opera_gx_cache", "Opera GX",
+                @"%APPDATA%\Opera Software\Opera GX Stable", "opera.exe"),
+            new BrowserCacheRule("vivaldi_cache", "Vivaldi",
+                @"%LOCALAPPDATA%\Vivaldi\User Data", "vivaldi.exe"),
+            new BrowserCacheRule("chromium_cache", "Chromium",
+                @"%LOCALAPPDATA%\Chromium\User Data", "chrome.exe", "chromium.exe"),
             new FirefoxCacheRule(),
             new RecentFilesRule(),
             new JumpListRule(),
@@ -49,6 +57,9 @@ public sealed class RuleCatalog
                 @"%LOCALAPPDATA%\Google\Chrome\User Data", ["chrome.exe"], cookies: true),
         };
         list.AddRange(AppCacheCatalog.Build());
+        list.AddRange(ExpandedCacheCatalog.Build());
+        list.AddRange(list.OfType<BrowserCacheRule>().Select(r => r.OfflineCache()).ToArray());
+        list.Add(new CustomFoldersRule()); // General user folders follow narrowly scoped built-in rules.
         return list;
     }
 }
@@ -91,6 +102,7 @@ public sealed class ScannerService
         IProgress<ScanProgress>? progress)
     {
         var targets = (rules ?? _catalog.Rules).ToList();
+        ctx.ResetCoverage();
         var results = new List<RuleResult>(targets.Count);
         int index = 0;
         long foundBytes = 0;
@@ -108,6 +120,7 @@ public sealed class ScannerService
                 FoundFiles = foundFiles,
             });
             RuleResult res;
+            int checkpoint = ctx.CoverageCheckpoint;
             try
             {
                 // 多数规则同步枚举文件后返回已完成任务，必须离开 UI 线程执行。
@@ -115,10 +128,13 @@ public sealed class ScannerService
             }
             catch (OperationCanceledException)
             {
+                ctx.RollbackCoverage(checkpoint);
                 throw;
             }
             catch (Exception ex)
             {
+                // A discarded partial result must not hide files from subsequent rules.
+                ctx.RollbackCoverage(checkpoint);
                 res = new RuleResult
                 {
                     RuleId = rule.Id, Name = rule.Name, Group = rule.Group, Risk = rule.Risk,

@@ -3,7 +3,6 @@ using System.Text.Json;
 using CleanOptimize.Core.Models;
 using CleanOptimize.Core.Rules;
 using CleanOptimize.Core.SelfTest;
-using CleanOptimize.Core.Store;
 using CleanOptimize.Core.Utils;
 
 var owned = SelfTest.CreateIsolatedEnvironment();
@@ -23,13 +22,7 @@ try
     var scanRetained = GC.GetTotalMemory(true) - before;
     int notifications = 0;
     var selected = result.Items.Take(512).ToList();
-    long manifestBytes = 0;
-    var manifest = Path.Combine(SettingsService.DataDir, "quarantine.json");
-    var progress = new InlineProgress<CleanProgress>(p =>
-    {
-        notifications++;
-        if (p.Processed == 0 && File.Exists(manifest)) manifestBytes += new FileInfo(manifest).Length;
-    });
+    var progress = new InlineProgress<CleanProgress>(_ => notifications++);
     allocation = GC.GetTotalAllocatedBytes(true);
     watch.Restart();
     var summary = await new CleanService().CleanAsync(new[] { new CleanRequestRule
@@ -44,8 +37,7 @@ try
         CleanAllocatedBytes = GC.GetTotalAllocatedBytes(true) - allocation, ProgressNotifications = notifications,
         ManifestBytesWritten = writeMetric?.GetValue(QuarantineService.Instance),
         ManifestWriteCount = writeCount?.GetValue(QuarantineService.Instance),
-        // On the old implementation there is one per-item notification, plus a duplicate every 20 items.
-        OldManifestBytesSampled = manifestBytes, summary.QuarantineCount, summary.FreedBytes
+        summary.QuarantineCount, summary.FreedBytes
     }));
     if (result.Items.Count != 12000 || result.TotalSize != 768000 || summary.QuarantineCount != 512 || summary.FailCount != 0)
         throw new InvalidOperationException("Performance fixture outcome mismatch");

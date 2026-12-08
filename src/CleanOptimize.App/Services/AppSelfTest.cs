@@ -35,6 +35,8 @@ internal static class AppSelfTest
         Check("更新双标签布局、确认文字与安装失败保护", UpdateServiceTests.UserInterface);
         Check("快捷清理确认、取消、低风险筛选与白名单保护", () => RunUiTask(CleanupFeatureTests.QuickCleanup()));
         Check("自动清理通知开关、隔离计数、失败、取消及并发保护", () => RunUiTask(CleanupFeatureTests.AutoCleanNotifications()));
+        Check("分组清理保留零字节维护、切换分类与并发操作状态正确", () => RunUiTask(CleanupFeatureTests.GroupCleanupLifecycle()));
+        Check("隔离恢复异步完成、失败提示和忙碌状态复原", () => RunUiTask(CleanupFeatureTests.QuarantineRestoreLifecycle()));
         Check("卸载退出通道按完整路径隔离并兼容路径大小写", () =>
         {
             if (UninstallLifetime.EventName(@"C:\Apps\CleanOptimize.exe") != UninstallLifetime.EventName(@"c:\apps\cleanoptimize.exe") ||

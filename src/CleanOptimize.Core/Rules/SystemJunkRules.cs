@@ -67,8 +67,8 @@ public sealed class ErrorReportsRule : RuleBase
     public override string Name => "错误报告与崩溃转储";
     public override RuleGroup Group => RuleGroup.SystemJunk;
     public override RiskLevel Risk => RiskLevel.Safe;
-    public override string Reason => "应用崩溃时生成的诊断报告，已失去分析价值";
-    public override string Impact => "无影响，仅影响向微软反馈历史错误的能力";
+    public override string Reason => "七天以上的错误报告与崩溃转储";
+    public override string Impact => "删除后无法使用这些旧报告排查故障；近期诊断文件保留";
     public override IEnumerable<string> AllowedRoots()
     {
         yield return PathUtil.Normalize(Exp(@"%LOCALAPPDATA%\CrashDumps"));
@@ -83,15 +83,15 @@ public sealed class ErrorReportsRule : RuleBase
         var res = new RuleResult
         {
             RuleId = Id, Name = Name, Group = Group, Risk = Risk,
-            Reason = Reason, Impact = Impact, CanRestore = false,
+            Reason = Reason, Impact = Impact, CanRestore = false, VerifyFileSnapshot = true,
         };
-        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\CrashDumps"), "*", recursive: true);
-        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\Microsoft\Windows\WER\ReportArchive"), "*", recursive: true);
-        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\Microsoft\Windows\WER\ReportQueue"), "*", recursive: true);
-        AddDirFiles(res, ctx, Exp(@"%ProgramData%\Microsoft\Windows\WER\ReportArchive"), "*", recursive: true);
-        AddDirFiles(res, ctx, Exp(@"%ProgramData%\Microsoft\Windows\WER\ReportQueue"), "*", recursive: true);
-        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Minidump"), "*.dmp", recursive: false);
-        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\LiveKernelReports"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\CrashDumps"), "*", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\Microsoft\Windows\WER\ReportArchive"), "*", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\Microsoft\Windows\WER\ReportQueue"), "*", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%ProgramData%\Microsoft\Windows\WER\ReportArchive"), "*", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%ProgramData%\Microsoft\Windows\WER\ReportQueue"), "*", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Minidump"), "*.dmp", recursive: false, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\LiveKernelReports"), "*", recursive: true, minimumAgeDays: 7);
         return Task.FromResult(res);
     }
 }
@@ -151,13 +151,13 @@ public sealed class ShaderCacheRule : RuleBase
             RuleId = Id, Name = Name, Group = Group, Risk = Risk,
             Reason = Reason, Impact = Impact, CanRestore = false,
         };
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\D3DSCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\NVIDIA\DXCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\NVIDIA\GLCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\NVIDIA\ComputeCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\AMD\DxCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\AMD\DxcCache"));
-        AddWholeDirItem(res, Exp(@"%LOCALAPPDATA%\Intel\ShaderCache"));
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\D3DSCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\NVIDIA\DXCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\NVIDIA\GLCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\NVIDIA\ComputeCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\AMD\DxCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\AMD\DxcCache"), "*", recursive: true);
+        AddDirFiles(res, ctx, Exp(@"%LOCALAPPDATA%\Intel\ShaderCache"), "*", recursive: true);
         return Task.FromResult(res);
     }
 }
@@ -173,6 +173,7 @@ public sealed class WindowsLogsRule : RuleBase
     public override IEnumerable<string> AllowedRoots()
     {
         yield return PathUtil.Normalize(Exp(@"%SystemRoot%\Logs"));
+        yield return PathUtil.Normalize(Exp(@"%SystemRoot%\Panther"));
         yield return PathUtil.Normalize(Exp(@"%ProgramData%\Microsoft\Windows\WER\Temp"));
     }
 
@@ -183,52 +184,31 @@ public sealed class WindowsLogsRule : RuleBase
             RuleId = Id, Name = Name, Group = Group, Risk = Risk,
             Reason = Reason, Impact = Impact, CanRestore = false,
         };
-        AddOldLogs(res, ctx, Exp(@"%SystemRoot%\Logs"), 0);
+        res.VerifyFileSnapshot = true;
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Logs"), "*.log", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Logs"), "*.etl", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Logs\CBS"), "CbsPersist_*.cab", recursive: false, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\Panther"), "*.log", recursive: true, minimumAgeDays: 7);
+        AddDirFiles(res, ctx, Exp(@"%ProgramData%\Microsoft\Windows\WER\Temp"), "*", recursive: true, minimumAgeDays: 7);
         return Task.FromResult(res);
     }
 
-    private void AddOldLogs(RuleResult res, ScanContext ctx, string dir, int depth)
-    {
-        if (!Directory.Exists(dir) || depth > 4) return;
-        foreach (var f in SafeFiles(dir, "*.log", ctx))
-        {
-            try
-            {
-                var fi = new FileInfo(f);
-                if ((DateTime.Now - fi.LastWriteTime).TotalDays < 7) continue;
-                res.Items.Add(new CleanItem { Path = f, Size = fi.Length, ModifiedTime = fi.LastWriteTime });
-                res.FileCount++; res.TotalSize += fi.Length;
-            }
-            catch { }
-        }
-        foreach (var d in SafeDirs(dir))
-        {
-            if (PathUtil.IsReparsePoint(d)) continue;
-            AddOldLogs(res, ctx, d, depth + 1);
-        }
-    }
-
-    private static IEnumerable<string> SafeFiles(string dir, string pattern, ScanContext ctx)
-    {
-        try { return Directory.GetFiles(dir, pattern); } catch { return Enumerable.Empty<string>(); }
-    }
-
-    private static IEnumerable<string> SafeDirs(string dir)
-    {
-        try { return Directory.GetDirectories(dir); } catch { return Enumerable.Empty<string>(); }
-    }
 }
 
 public sealed class UpdateCacheRule : RuleBase
 {
+    private readonly Func<string?> _block;
+    public UpdateCacheRule() : this(WindowsUpdateSafety.BlockReason) { }
+    internal UpdateCacheRule(Func<string?> block) => _block = block;
+    protected override string? CleanBlockReason() => _block();
     public override string Id => "update_cache";
     public override string Name => "Windows 更新下载缓存";
     public override RuleGroup Group => RuleGroup.SystemJunk;
     public override RiskLevel Risk => RiskLevel.Confirm;
     public override bool DefaultSelected => false;
     public override bool CanRestore => false;
-    public override string Reason => "Windows 更新已安装后遗留的安装包下载缓存";
-    public override string Impact => "更新已安装后无影响；若正在下载更新会被自动跳过，需管理员权限";
+    public override string Reason => "七天以上的更新下载文件";
+    public override string Impact => "更新服务运行、等待重启或状态不明时跳过；不会强制停止更新服务";
     public override IEnumerable<string> AllowedRoots()
     {
         yield return PathUtil.Normalize(Exp(@"%SystemRoot%\SoftwareDistribution\Download"));
@@ -241,7 +221,8 @@ public sealed class UpdateCacheRule : RuleBase
             RuleId = Id, Name = Name, Group = Group, Risk = Risk,
             Reason = Reason, Impact = Impact, CanRestore = false,
         };
-        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\SoftwareDistribution\Download"), "*", recursive: true);
+        res.VerifyFileSnapshot = true;
+        AddDirFiles(res, ctx, Exp(@"%SystemRoot%\SoftwareDistribution\Download"), "*", recursive: true, minimumAgeDays: 7);
         return Task.FromResult(res);
     }
 }

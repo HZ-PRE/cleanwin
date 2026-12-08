@@ -85,8 +85,11 @@ public sealed class SettingsService
     {
         get
         {
-            if (_current == null) Load();
-            return _current!;
+            lock (Lock)
+            {
+                if (_current == null) Load();
+                return _current!;
+            }
         }
     }
 
@@ -128,7 +131,7 @@ public sealed class SettingsService
             try
             {
                 Directory.CreateDirectory(DataDir);
-                File.WriteAllText(SettingsFile, JsonSerializer.Serialize(_current ?? new AppSettings(), JsonOpt));
+                AtomicJson.Write(SettingsFile, Current, JsonOpt);
             }
             catch { }
         }
@@ -153,8 +156,12 @@ public sealed class HistoryService
             var list = LoadAll();
             list.Insert(0, new ActivityRecord { Type = type, Title = title, Detail = detail, Bytes = bytes });
             if (list.Count > 500) list.RemoveRange(500, list.Count - 500);
-            Directory.CreateDirectory(SettingsService.DataDir);
-            try { System.IO.File.WriteAllText(File, JsonSerializer.Serialize(list, JsonOpt)); } catch { }
+            try
+            {
+                Directory.CreateDirectory(SettingsService.DataDir);
+                AtomicJson.Write(File, list, JsonOpt);
+            }
+            catch { }
         }
     }
 
@@ -177,6 +184,28 @@ public sealed class HistoryService
         lock (Lock)
         {
             try { if (System.IO.File.Exists(File)) System.IO.File.Delete(File); } catch { }
+        }
+    }
+}
+
+/// <summary>Keep the previous complete document if serialization or replacement fails.</summary>
+internal static class AtomicJson
+{
+    internal static void Write<T>(string path, T value, JsonSerializerOptions options)
+    {
+        var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                JsonSerializer.Serialize(stream, value, options);
+                stream.Flush(flushToDisk: true);
+            }
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally
+        {
+            try { if (System.IO.File.Exists(temporary)) System.IO.File.Delete(temporary); } catch { }
         }
     }
 }

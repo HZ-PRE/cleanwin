@@ -54,7 +54,7 @@ internal static class CleanupOptimizationChecks
             var writes = q.ManifestWriteCount;
             var summary = RunClean(new ProbeRule(Files), items);
             Require(summary.QuarantineCount == 130 && summary.FreedBytes == 0 && summary.QuarantinedBytes == 8515 && summary.RemovedBytes == 8515);
-            Require(q.ManifestWriteCount - writes == 6 && items.All(i => !File.Exists(i.Path)));
+            Require(q.ManifestWriteCount - writes == 2 && items.All(i => !File.Exists(i.Path)));
             var restarted = new QuarantineService();
             Require(restarted.Entries.Count == 130 && restarted.TotalBytes == 8515);
             var first = restarted.Entries.First();

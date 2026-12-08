@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.IO;
-using System.Security.Cryptography;
 using CleanOptimize.Core.Utils;
 
 namespace CleanOptimize.Core.Analysis;

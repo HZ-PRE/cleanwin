@@ -354,14 +354,7 @@ public partial class ToolboxPage : Page, IParamPage
             Margin = new Thickness(14, 0, 0, 0),
             VerticalAlignment = VerticalAlignment.Center,
         };
-        restoreBtn.Click += (s, a) =>
-        {
-            if (_quarantineBusy) return;
-            var err = QuarantineService.Instance.Restore(e.Id);
-            if (err == null) _main.ShowToast(string.Format(Services.Loc.T("toast.restored"), name));
-            else _main.ShowToast(Services.Loc.T("toast.restorefailed") + err, ToastType.Warning);
-            RefreshQuarantine();
-        };
+        restoreBtn.Click += async (s, a) => await RestoreQuarantineAsync(e);
         Grid.SetColumn(restoreBtn, 3);
 
         var delBtn = new Button
@@ -396,6 +389,21 @@ public partial class ToolboxPage : Page, IParamPage
         grid.Children.Add(delBtn);
         row.Child = grid;
         return row;
+    }
+
+    internal async Task RestoreQuarantineAsync(QuarantineEntry entry)
+    {
+        if (_quarantineBusy) return;
+        _quarantineBusy = true;
+        QuarantineList.IsEnabled = BtnPurgeQuarantine.IsEnabled = false;
+        try
+        {
+            var error = await Task.Run(() => QuarantineService.Instance.Restore(entry.Id));
+            if (error == null) _main.ShowToast(string.Format(Services.Loc.T("toast.restored"), Path.GetFileName(entry.OriginalPath)));
+            else _main.ShowToast(Services.Loc.T("toast.restorefailed") + error, ToastType.Warning);
+        }
+        catch (Exception ex) { QuarantineOutcomeText.Text = ex.Message; _main.ShowToast(ex.Message, ToastType.Warning); }
+        finally { _quarantineBusy = false; QuarantineList.IsEnabled = true; RefreshQuarantine(); }
     }
 
     private async void BtnPurgeQuarantine_Click(object sender, RoutedEventArgs e)

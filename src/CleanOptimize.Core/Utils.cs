@@ -52,8 +52,7 @@ public static class PathUtil
     {
         try
         {
-            var full = System.IO.Path.GetFullPath(Expand(p)).TrimEnd('\\');
-            return full.Length == 0 ? full : full;
+            return Path.TrimEndingDirectorySeparator(Path.GetFullPath(Expand(p)));
         }
         catch
         {
@@ -67,8 +66,8 @@ public static class PathUtil
         var r = Normalize(root);
         if (r.Length == 0) return false;
         if (string.Equals(p, r, StringComparison.OrdinalIgnoreCase)) return true;
-        return p.Length > r.Length && p[r.Length] is '\\' or '/' &&
-               p.StartsWith(r, StringComparison.OrdinalIgnoreCase);
+        return p.Length > r.Length && p.StartsWith(r, StringComparison.OrdinalIgnoreCase) &&
+               (Path.EndsInDirectorySeparator(r) || p[r.Length] is '\\' or '/');
     }
 
     public static bool IsReparsePoint(string path)
@@ -138,7 +137,6 @@ public static class ShellUtil
     private static extern int SHEmptyRecycleBinW(IntPtr hwnd, string? pszRootPath, uint dwFlags);
 
     private const uint SHERB_NOCONFIRMATION = 1;
-    private const uint SHERB_NOPROGRESSUI = 2;
     private const uint SHERB_NOSOUND = 4;
 
     public static (long Size, long Count) QueryRecycleBin(string? driveRoot = null)
@@ -266,40 +264,6 @@ public static class FileUtil
             fail++;
             onItemFailed?.Invoke(dir, CleanFailure.Describe(ex));
         }
-        return (ok, fail, freed);
-    }
-
-    /// <summary>只清空目录的直接与间接子项，保留目录本身（如 Windows\Temp）。</summary>
-    public static (int ok, int fail, long freed) DeleteDirectoryChildren(string dir)
-    {
-        int ok = 0, fail = 0;
-        long freed = 0;
-        try
-        {
-            if (!Directory.Exists(dir)) return (0, 0, 0);
-            if (PathUtil.HasReparseAncestor(dir)) return (0, 1, 0);
-            foreach (var entry in Directory.EnumerateFileSystemEntries(dir))
-            {
-                if (PathUtil.IsReparsePoint(entry))
-                {
-                    try { if (Directory.Exists(entry)) Directory.Delete(entry, false); else File.Delete(entry); ok++; }
-                    catch { fail++; }
-                }
-                else if (Directory.Exists(entry))
-                {
-                    var (o, f, fr) = DeleteDirectoryTree(entry);
-                    ok += o; fail += f; freed += fr;
-                }
-                else
-                {
-                    long size = 0;
-                    try { size = new FileInfo(entry).Length; } catch { }
-                    var (good, _) = DeleteFile(entry);
-                    if (good) { ok++; freed += size; } else fail++;
-                }
-            }
-        }
-        catch { }
         return (ok, fail, freed);
     }
 

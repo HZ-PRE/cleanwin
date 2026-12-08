@@ -70,6 +70,10 @@
     <sys:String xml:space="preserve" x:Key="cat.other">其他</sys:String>
     <sys:String xml:space="preserve" x:Key="cat.system">系统</sys:String>
     <sys:String xml:space="preserve" x:Key="cat.videos">视频</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.app.running">相关软件仍在运行，请完全退出后重新扫描清理。</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.cache.changed">文件在扫描后发生变化，已跳过，请重新扫描。</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.component.failed">系统维护未完成。可能取消了管理员授权、Windows 正在更新或需要重启；请完成更新后重试。</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.component.note">系统维护操作，不预估或虚报释放空间。</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.before">点击右上角「扫描」开始检查这一类项目</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.clean">这一类很干净，没有发现可清理的项目</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.group">点击下方「扫描本组」开始检查这一类项目</sys:String>
@@ -94,6 +98,7 @@
     <sys:String xml:space="preserve" x:Key="clean.recyclebin.cleared">清空了回收站（{0} 个项目）</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.scan.detail">正在扫描 {0}/{1}</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.scan.detail.f">{0}已发现 {1}</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.scan.limit">缓存目录数量过多，请缩小扫描范围。</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.skip.subitems">{0} 个子项被跳过</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tab.app">应用缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tab.browser">浏览器清理</sys:String>
@@ -106,6 +111,7 @@
     <sys:String xml:space="preserve" x:Key="clean.tabnote.3">涉及个人记录，默认全部不勾选，请仔细确认影响后再清理</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tabnote.4">清空回收站前请确认里面的文件不再需要</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.title">正在清理…</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.update.busy">更新服务正在运行、系统等待重启或无法确认更新状态，已跳过。请完成更新并重启后再试；不会强制停止更新服务。</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.analyze">分析磁盘空间</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.cat.action">操作</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.cat.nav">页面</sys:String>
@@ -321,6 +327,9 @@
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.impact">网页首次打开可能略慢；不影响登录状态、密码与历史记录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.name">Brave 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.reason">浏览器为加速网页加载生成的缓存文件</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.name">Brave 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.impact">网页首次打开可能略慢；不影响登录状态、密码与历史记录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.name">Google Chrome 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.reason">浏览器为加速网页加载生成的缓存文件</sys:String>
@@ -330,15 +339,33 @@
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.impact">浏览历史将被清空；收藏夹与保存的密码不受影响</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.name">Google Chrome 浏览历史</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.reason">浏览器保存的网页访问历史数据库</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.name">Google Chrome 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.impact">关闭浏览器后清理；保留登录信息、密码与离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.name">Chromium 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.reason">浏览器用于加速页面加载的可重建缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.name">Chromium 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.impact">需管理员授权，可能耗时数分钟或要求重启；开始后请等待完成，无法通过隔离区撤销</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.name">Windows 旧组件维护</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.reason">由 Windows 官方工具清理已被替代的系统组件，空间由系统决定</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.impact">关闭软件后清理；保留账号数据、文档、聊天记录与备份</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.name">Cursor 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.reason">客户端内嵌网页的临时缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.impact">目录内文件将按扫描约束清理；可恢复类进入隔离区</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.name">自定义清理目录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.reason">你手动添加、希望定期清理的目录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.impact">通过系统官方命令清理，不影响 Windows 更新功能；需管理员权限</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.name">传递优化缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.reason">Windows 用于 P2P 分发更新的缓存（通过官方机制清理）</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.impact">下次构建/安装需重新下载依赖或重建索引，消耗额外网络流量</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.name">开发工具缓存 (npm/pip/NuGet/Gradle)</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.reason">包管理器下载的依赖缓存与构建产物</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.impact">需关闭构建工具；下次使用可能需要重新下载依赖，默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.name">开发工具依赖缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.reason">npm、pip、NuGet、Gradle、Maven、Yarn、pnpm、uv 的旧依赖缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.impact">关闭软件后清理；保留账号数据、文档、聊天记录与备份</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.name">钉钉网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.reason">客户端内嵌网页的临时缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.impact">应用内图片/视频需要重新加载；不影响账号与消息</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.name">Discord 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.reason">Discord 桌面客户端的网页缓存</sys:String>
@@ -351,30 +378,60 @@
     <sys:String xml:space="preserve" x:Key="rule.edge_history.impact">浏览历史将被清空；收藏夹与保存的密码不受影响</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.edge_history.name">Microsoft Edge 浏览历史</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.edge_history.reason">浏览器保存的网页访问历史数据库</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.name">Microsoft Edge 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.impact">不影响已安装游戏与账号</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.name">Epic Games 启动器缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.reason">Epic 启动器网页视图的缓存与日志</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.error_reports.impact">无影响，仅影响向微软反馈历史错误的能力</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.error_reports.impact">删除后无法使用这些旧报告排查故障；近期诊断文件保留</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.error_reports.name">错误报告与崩溃转储</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.error_reports.reason">应用崩溃时生成的诊断报告，已失去分析价值</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.error_reports.reason">七天以上的错误报告与崩溃转储</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.impact">网页首次打开可能略慢；不影响登录状态、密码与历史记录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.name">Firefox 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.reason">浏览器为加速网页加载生成的缓存文件</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.impact">下次打开项目需重新建立索引，本地历史记录会被清空</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.impact">下次打开项目需重建索引；保留 LocalHistory、配置与项目文件</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.name">JetBrains IDE 缓存</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.reason">JetBrains 系列 IDE 的索引与本地历史缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.reason">JetBrains 系列 IDE 的索引缓存与旧日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.impact">关闭软件后清理；保留账号数据、文档、聊天记录与备份</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.name">飞书网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.reason">客户端内嵌网页的临时缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.impact">关闭启动器后清理；不扫描游戏安装目录、下载与存档</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.name">游戏启动器网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.reason">Battle.net / EA 启动器内嵌网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.impact">旧排障日志将删除；不扫描聊天文件或会议录制</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.name">腾讯会议 / Zoom 旧日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.reason">七天以上的诊断日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.impact">关闭软件后清理；保留下载歌曲、离线音乐和用户资料</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.name">网易云音乐 / QQ 音乐网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.reason">音乐客户端内嵌网页缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.impact">游戏首次启动需重新编译，可能略微变慢</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.name">NVIDIA / AMD 图形缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.reason">显卡驱动生成的着色器与材质编译缓存</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.impact">已保存到云端的文档不受影响；本地未保存的编辑不受影响</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.name">Office 文件缓存</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.reason">Office 文档上传/协作时产生的本地缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.impact">旧排障日志将删除；保留未同步文档、自动恢复文件与 OfficeFileCache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.name">Office 旧诊断日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.reason">Office 七天以上的诊断日志，不包括文档上传缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.impact">不影响同步与文件</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.name">OneDrive 日志</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.reason">OneDrive 同步产生的诊断日志</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.impact">网页首次打开可能略慢；不影响登录状态、密码与历史记录</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.name">Opera 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.reason">浏览器为加速网页加载生成的缓存文件</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.impact">关闭浏览器后清理；保留登录信息、密码与离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.name">Opera GX 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.reason">浏览器用于加速页面加载的可重建缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.name">Opera GX 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.name">Opera 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.impact">关闭浏览器后清理；保留登录信息、密码与离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.name">Opera (Roaming) 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.reason">浏览器用于加速页面加载的可重建缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.name">Opera (Roaming) 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.impact">当前剪贴板内容将被清空</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.name">剪贴板内容</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.reason">剪贴板中可能还保留着你最近复制的内容</sys:String>
@@ -402,6 +459,9 @@
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.impact">游戏或图形应用下次首次启动时需要重新生成，可能略微变慢</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.name">DirectX / 显卡着色器缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.reason">游戏与图形应用编译后的着色器缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.impact">可能失去离线播放能力并需要重新下载，确认不再需要后清理</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.name">Spotify 媒体缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.reason">Spotify 本地媒体存储</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.impact">商店页面首次打开略慢；不影响游戏本体、存档与库存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.name">Steam 网页缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.reason">Steam 内置浏览器（商店/社区页面）的缓存</sys:String>
@@ -414,24 +474,42 @@
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.impact">清理后 Windows 会在需要时重新生成缩略图</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.name">缩略图缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.reason">资源管理器为图片/视频生成的预览缓存</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.update_cache.impact">更新已安装后无影响；若正在下载更新会被自动跳过，需管理员权限</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.update_cache.impact">更新服务运行、等待重启或状态不明时跳过；不会强制停止更新服务</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.update_cache.name">Windows 更新下载缓存</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.update_cache.reason">Windows 更新已安装后遗留的安装包下载缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.update_cache.reason">七天以上的更新下载文件</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.impact">无影响，极少数正在运行的安装程序可能需要重新开始</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.name">用户临时文件</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.reason">应用运行时产生的临时文件，正常关闭后即无用</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.impact">关闭浏览器后清理；保留登录信息、密码与离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.name">Vivaldi 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.reason">浏览器用于加速页面加载的可重建缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.impact">清理后离线页面可能无法使用，需要联网重新加载；默认不勾选</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.name">Vivaldi 离线网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.reason">网站及网页应用保存的离线资源</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.impact">封面可能需要重新获取；保留视频、音乐和播放列表</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.name">VLC 封面缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.reason">播放器下载或生成的专辑封面</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.impact">下次启动需重建索引，窗口布局与扩展不受影响</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.name">VS Code 缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.reason">VS Code 的界面缓存与崩溃日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.impact">关闭软件后清理；保留账号数据、文档、聊天记录与备份</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.name">VSCodium 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.reason">客户端内嵌网页的临时缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.impact">不影响聊天记录；聊天文件保存在用户目录中，本规则不会触碰</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.name">微信 (缓存/日志)</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.reason">微信客户端的运行日志与网页缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.impact">旧排障日志将删除；不扫描聊天文件或会议录制</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.name">企业微信旧日志</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.reason">七天以上的诊断日志</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.impact">不影响系统运行，仅影响排障时查看历史日志</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.name">系统日志缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.reason">Windows 组件产生的旧日志文件（7 天以上）</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.impact">无影响；非管理员权限下部分文件会被跳过</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.name">系统临时文件 (Windows\Temp)</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.reason">系统组件与安装程序留下的临时文件</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.impact">关闭软件后清理；保留账号数据、文档、聊天记录与备份</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.name">Windsurf 缓存</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.reason">客户端内嵌网页的临时缓存</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.cover">一次扫描覆盖：系统垃圾 · 浏览器缓存 · 应用缓存 · 回收站</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.done">扫描完成</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.found">已发现 —</sys:String>

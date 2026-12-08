@@ -70,6 +70,10 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="cat.other">Autres</sys:String>
     <sys:String xml:space="preserve" x:Key="cat.system">Système</sys:String>
     <sys:String xml:space="preserve" x:Key="cat.videos">Vidéos</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.app.running">L’application est active. Fermez-la complètement puis relancez l’analyse.</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.cache.changed">Fichier modifié après analyse, ignoré. Relancez l’analyse.</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.component.failed">Maintenance incomplète : autorisation annulée, mise à jour ou redémarrage requis. Terminez les mises à jour et réessayez.</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.component.note">Maintenance système ; aucun gain d’espace estimé.</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.before">Cliquez sur « Analyser ce groupe » ci-dessous</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.clean">Cette catégorie est déjà propre</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.empty.group">Cliquez sur « Analyser ce groupe » ci-dessous</sys:String>
@@ -94,6 +98,7 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.recyclebin.cleared">Corbeille vidée ({0} éléments)</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.scan.detail">Analyse {0}/{1}</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.scan.detail.f">{0}{1} trouvés</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.scan.limit">Trop de dossiers de cache. Réduisez la portée.</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.skip.subitems">{0} sous-éléments ignorés</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tab.app">Caches d'apps</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tab.browser">Navigateurs</sys:String>
@@ -106,6 +111,7 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tabnote.3">Données personnelles — toutes décochées par défaut ; lisez attentivement chaque impact</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.tabnote.4">Vérifiez que la corbeille ne contient rien d'utile avant de la vider</sys:String>
     <sys:String xml:space="preserve" x:Key="clean.title">Nettoyage…</sys:String>
+    <sys:String xml:space="preserve" x:Key="clean.update.busy">Services de mise à jour actifs, redémarrage requis ou état inconnu : ignoré. Terminez les mises à jour et redémarrez. Aucun service arrêté de force.</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.analyze">Analyser l'espace disque</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.cat.action">Action</sys:String>
     <sys:String xml:space="preserve" x:Key="cmd.cat.nav">Page</sys:String>
@@ -321,6 +327,9 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.impact">Pages load slower once; logins, passwords and history unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.name">Brave cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.brave_cache.reason">Cache created to speed up page loads</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.name">Brave offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.brave_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.impact">Pages load slower once; logins, passwords and history unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.name">Google Chrome cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_cache.reason">Cache created to speed up page loads</sys:String>
@@ -330,15 +339,33 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.impact">History cleared; favorites and passwords untouched</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.name">Google Chrome browsing history</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.chrome_history.reason">Web history database saved by the browser</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.name">Google Chrome offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chrome_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.impact">Close the browser first. Logins, passwords and offline web caches are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.name">Chromium cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_cache.reason">Rebuildable browser page caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.name">Chromium offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.chromium_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.impact">Requires administrator permission. May take several minutes or require a restart. Wait for completion; quarantine cannot undo it.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.name">Windows component maintenance</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.component_cleanup.reason">Windows servicing removes superseded components; space is determined by Windows</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.impact">Close the app first. Account data, documents, chat history and backups are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.name">Cursor cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.cursor_cache.reason">Temporary caches of embedded web views</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.impact">Files are cleaned under the same scan constraints; restorable items go to quarantine</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.name">Custom clean folders</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.custom_folders.reason">Folders you added manually for regular cleanup</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.impact">Cleared via official command; Windows Update unaffected; needs admin</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.name">Delivery Optimization cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.delivery_opt.reason">P2P update distribution cache (cleared via official mechanism)</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.impact">Dependencies re-download on next build; extra network usage</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.name">Dev tool caches (npm/pip/NuGet/Gradle)</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.dev_caches.reason">Dependency caches and build outputs of package managers</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.impact">Close build tools first. Dependencies may need to be downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.name">Development dependency caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dev_caches.reason">Old dependency caches of npm, pip, NuGet, Gradle, Maven, Yarn, pnpm and uv</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.impact">Close the app first. Account data, documents, chat history and backups are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.name">DingTalk web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.dingtalk_cache.reason">Temporary caches of embedded web views</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.impact">Images/videos reload; account and messages unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.name">Discord cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.discord_cache.reason">Web cache of the Discord desktop client</sys:String>
@@ -351,30 +378,60 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.edge_history.impact">History cleared; favorites and passwords untouched</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.edge_history.name">Microsoft Edge browsing history</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.edge_history.reason">Web history database saved by the browser</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.name">Microsoft Edge offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.edge_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.impact">Installed games and account unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.name">Epic Games Launcher cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.epic_cache.reason">Web view cache and logs of the launcher</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.error_reports.impact">No impact; only affects reporting past errors to Microsoft</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.error_reports.name">Error reports &amp; crash dumps</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.error_reports.reason">Diagnostics from app crashes, no longer useful</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.error_reports.impact">Removed reports can no longer be used for diagnosis. Recent reports are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.error_reports.name">Error reports and crash dumps</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.error_reports.reason">Error reports and crash dumps older than seven days</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.impact">Pages load slower once; logins, passwords and history unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.name">Firefox cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.firefox_cache.reason">Cache created to speed up page loads</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.impact">Indexes rebuilt on open; local history cleared</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.impact">Projects need reindexing. LocalHistory, settings and project files are retained.</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.name">JetBrains IDE caches</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.reason">Indexes and local history caches of JetBrains IDEs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.jetbrains_cache.reason">Index caches and old IDE logs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.impact">Close the app first. Account data, documents, chat history and backups are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.name">Lark web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.lark_cache.reason">Temporary caches of embedded web views</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.impact">Close launchers first. Game installations, downloads and saves are not scanned.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.name">Game launcher web caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.launcher_web_cache.reason">Embedded web caches used by Battle.net / EA launchers</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.impact">Old diagnostic logs are removed. Chat files and meeting recordings are not scanned.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.name">Tencent Meeting / Zoom old logs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.meeting_logs.reason">Diagnostic logs older than seven days</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.impact">Close the app first. Downloaded songs, offline music and user data are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.name">NetEase CloudMusic / QQ Music web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.music_web_cache.reason">Embedded web view caches</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.impact">Games recompile on first launch; slightly slower once</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.name">NVIDIA / AMD graphics caches</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.nvidia_cache.reason">Shader and material compilation caches</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.impact">Cloud-saved documents unaffected; local edits untouched</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.name">Office file cache</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.office_cache.reason">Local cache from document upload/collaboration</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.impact">Old diagnostics are removed. Unsynced documents, recovery files and OfficeFileCache are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.name">Office old diagnostic logs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.office_cache.reason">Office diagnostic logs older than seven days; document upload caches are excluded</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.impact">Sync and files unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.name">OneDrive logs</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.onedrive_logs.reason">Diagnostic logs from OneDrive sync</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.impact">Pages load slower once; logins, passwords and history unaffected</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.name">Opera cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.opera_cache.reason">Cache created to speed up page loads</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.impact">Close the browser first. Logins, passwords and offline web caches are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.name">Opera GX cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_cache.reason">Rebuildable browser page caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.name">Opera GX offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_gx_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.name">Opera offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.impact">Close the browser first. Logins, passwords and offline web caches are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.name">Opera (Roaming) cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_cache.reason">Rebuildable browser page caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.name">Opera (Roaming) offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.opera_roaming_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.impact">Current clipboard is cleared</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.name">Clipboard contents</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.privacy_clipboard.reason">Recently copied data still in the clipboard</sys:String>
@@ -402,6 +459,9 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.impact">Games recompile shaders on next launch; slightly slower once</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.name">DirectX / GPU shader caches</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.shader_cache.reason">Compiled shader caches from games and graphics apps</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.impact">Offline playback may be lost and downloads may be needed again. Clear only when no longer needed.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.name">Spotify media cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.spotify_media_cache.reason">Local media storage used by Spotify</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.impact">Store pages load slower once; games, saves and inventory untouched</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.name">Steam web cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.steam_htmlcache.reason">Cache of Steam's built-in browser</sys:String>
@@ -414,24 +474,42 @@ Reprise automatique une fois terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.impact">Windows regenerates thumbnails when needed</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.name">Thumbnail cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.thumb_cache.reason">Preview cache generated by File Explorer</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.update_cache.impact">No impact once installed; skipped during downloads; needs admin</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.update_cache.impact">Skipped while update services run, a restart is pending or status is unknown. Services are not forcibly stopped.</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.update_cache.name">Windows Update download cache</sys:String>
-    <sys:String xml:space="preserve" x:Key="rule.update_cache.reason">Leftover update packages already installed</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.update_cache.reason">Update downloads older than seven days</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.impact">No impact; a rare running installer may need to restart</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.name">User temp files</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.user_temp.reason">Temporary files created by apps; useless once the app closes</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.impact">Close the browser first. Logins, passwords and offline web caches are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.name">Vivaldi cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_cache.reason">Rebuildable browser page caches</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.impact">Offline pages may stop working until downloaded again. Not selected by default.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.name">Vivaldi offline web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vivaldi_offline_cache.reason">Resources saved by websites and web apps for offline use</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.impact">Artwork may need to be fetched again. Media files and playlists are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.name">VLC artwork cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vlc_art_cache.reason">Album artwork generated or downloaded by the player</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.impact">Index rebuilt on next launch; layout and extensions kept</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.name">VS Code cache</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.vscode_cache.reason">UI caches and crash logs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.impact">Close the app first. Account data, documents, chat history and backups are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.name">VSCodium cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.vscodium_cache.reason">Temporary caches of embedded web views</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.impact">Chat history untouched; chat files live in user folders</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.name">WeChat (cache/logs)</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.wechat_cache.reason">WeChat runtime logs and web cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.impact">Old diagnostic logs are removed. Chat files and meeting recordings are not scanned.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.name">WeCom old logs</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.wecom_logs.reason">Diagnostic logs older than seven days</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.impact">No impact on operation; old logs no longer reviewable</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.name">Windows log files</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_logs.reason">Old log files (7+ days) from Windows components</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.impact">No impact; some files are skipped without admin rights</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.name">System temp files (Windows\Temp)</sys:String>
     <sys:String xml:space="preserve" x:Key="rule.windows_temp.reason">Temp files left by system components and installers</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.impact">Close the app first. Account data, documents, chat history and backups are retained.</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.name">Windsurf cache</sys:String>
+    <sys:String xml:space="preserve" x:Key="rule.windsurf_cache.reason">Temporary caches of embedded web views</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.cover">Une seule analyse : fichiers système · caches navigateurs · caches d'applications · corbeille</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.done">Analyse terminée</sys:String>
     <sys:String xml:space="preserve" x:Key="scan.found">Trouvé —</sys:String>

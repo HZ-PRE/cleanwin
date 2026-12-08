@@ -48,7 +48,6 @@ public sealed class StartupService
 {
     private const string RunHkcu = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunHklm = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunHkcuOnce = @"Software\Microsoft\Windows\CurrentVersion\RunOnce";
     private const string ApprovedHkcu = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
     private const string ApprovedHklm = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
     private const string ApprovedFolderHkcu = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder";

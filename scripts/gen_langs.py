@@ -333,6 +333,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lang_data_en import EN  # noqa: E402
 from lang_data_rules import RULES  # noqa: E402
+from lang_data_cache import RULES as CACHE_RULES, ROWS as CACHE_ROWS
+RULES = RULES + CACHE_RULES
 import lang_data_tw, lang_data_jako, lang_data_eu  # noqa: E402
 
 def merge_over(base, over):
@@ -367,6 +369,7 @@ from lang_data_network import ROWS as NETWORK_ROWS
 for index, code in enumerate(['zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR', 'fr-FR', 'es-ES', 'de-DE']):
     LANGS[code].update({key: values[index] for key, values in NETWORK_ROWS.items()})
     LANGS[code]['settings.privacy.desc'] += '\n' + LANGS[code]['net.privacy']
+    LANGS[code].update({key: values[index] for key, values in CACHE_ROWS.items()})
 
 TW_PHRASES = [("浏览器", "瀏覽器"), ("缓存", "快取"), ("视频", "影片"), ("文件", "檔案"),
               ("日志", "日誌"), ("磁盘", "磁碟"), ("网络", "網路"), ("软件", "軟體"), ("优化", "優化")]

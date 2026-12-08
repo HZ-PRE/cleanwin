@@ -9,6 +9,81 @@ namespace CleanOptimize.App.Services;
 
 internal static class CleanupFeatureTests
 {
+    internal static async Task GroupCleanupLifecycle()
+    {
+        var main = new MainWindow();
+        var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            var catalog = new RuleCatalog(); catalog.Rules.Clear();
+            catalog.Rules.Add(new ComponentCleanupRule());
+            var page = new CleanSpacePage(main, new ScannerService(catalog));
+            await page.SelectTabAsync(0);
+            var list = (System.Windows.Controls.StackPanel)page.FindName("RuleList");
+            if (list.Children.Count != 1 || ((System.Windows.Controls.TextBlock)page.FindName("SelCountText")).Text != "0")
+                throw new Exception("Zero-byte maintenance was hidden or selected automatically");
+
+            var system = new GatedGroupRule(RuleGroup.SystemJunk, gate.Task);
+            var apps = new GatedGroupRule(RuleGroup.AppCache, Task.CompletedTask);
+            catalog.Rules.Clear(); catalog.Rules.Add(system); catalog.Rules.Add(apps);
+            page = new CleanSpacePage(main, new ScannerService(catalog));
+            await page.SelectTabAsync(0);
+            var cleaning = page.CleanSelectedAsync(_ => true);
+            if (!page.OperationActive || system.Cleans != 1) throw new Exception("Group cleanup never started");
+            await page.SelectTabAsync(1);
+            await page.CleanSelectedAsync(_ => throw new Exception("Concurrent cleanup prompted"));
+            if (apps.Scans != 0) throw new Exception("Tab switch started scanning while cleanup was active");
+            gate.TrySetResult(); await cleaning;
+            if (page.OperationActive || page.SelectedTab != 1 || apps.Scans != 1 || apps.Cleans != 0)
+                throw new Exception("Completion refreshed or cleaned the wrong tab");
+            await page.SelectTabAsync(0);
+            if (system.Scans != 2) throw new Exception("Completed cleanup retained its stale scan cache");
+        }
+        finally { gate.TrySetResult(); main.ForceClose(); }
+    }
+
+    internal static async Task QuarantineRestoreLifecycle()
+    {
+        var main = new MainWindow();
+        var path = Path.Combine(SettingsService.DataDir, "restore-ui-" + Guid.NewGuid().ToString("N") + ".tmp");
+        try
+        {
+            File.WriteAllText(path, "restore fixture");
+            var q = QuarantineService.Instance;
+            if (!q.MoveIntoQuarantine(path, "audit", out var error)) throw new Exception(error);
+            var entry = q.Entries.Single(e => e.OriginalPath == path);
+            var page = new ToolboxPage(main);
+            await page.RestoreQuarantineAsync(entry);
+            if (File.ReadAllText(path) != "restore fixture" || page.OperationActive || q.Entries.Any(e => e.Id == entry.Id))
+                throw new Exception("Restore failed or left controls busy");
+            await page.RestoreQuarantineAsync(entry); // Missing record must be reported without a dispatcher exception.
+            if (page.OperationActive) throw new Exception("Restore failure retained busy state");
+        }
+        finally { main.ForceClose(); File.Delete(path); }
+    }
+
+    private sealed class GatedGroupRule(RuleGroup group, Task gate) : RuleBase
+    {
+        public int Scans { get; private set; }
+        public int Cleans { get; private set; }
+        public override string Id => "group-fixture-" + group;
+        public override string Name => Id;
+        public override RuleGroup Group => group;
+        public override RiskLevel Risk => RiskLevel.Safe;
+        public override Task<RuleResult> ScanAsync(ScanContext context)
+        {
+            Scans++;
+            var result = new RuleResult { RuleId = Id, Name = Id, Group = Group, Risk = Risk, FileCount = 1, TotalSize = 4 };
+            result.Items.Add(new CleanItem { Path = "opt://audit-fixture" });
+            return Task.FromResult(result);
+        }
+        public override async Task CleanAsync(CleanContext context)
+        {
+            Cleans++; await gate;
+            foreach (var item in context.Selected) context.Report(item, CleanItemStatus.Success, "");
+        }
+    }
+
     internal static async Task QuickCleanup()
     {
         var catalog = new RuleCatalog();
@@ -18,6 +93,9 @@ internal static class CleanupFeatureTests
         if (QuickCleanPlan.SelectRules(catalog.Rules, new QuickCleanRequest("update_cache")).Count != 0 ||
             QuickCleanPlan.SelectRules(catalog.Rules, new QuickCleanRequest("missing")).Count != 0)
             throw new Exception("Quick cleanup broadened requested rule");
+        foreach (var id in new[] { "office_cache", "component_cleanup", "spotify_media_cache", "dev_caches", "edge_offline_cache" })
+            if (QuickCleanPlan.SelectRules(catalog.Rules, new QuickCleanRequest(id)).Count != 0)
+                throw new Exception("Quick cleanup included an explicit-confirmation cache: " + id);
         var settings = SettingsService.Current;
         bool quarantine = settings.QuarantineEnabled;
         int recent = settings.SkipRecentMinutes;

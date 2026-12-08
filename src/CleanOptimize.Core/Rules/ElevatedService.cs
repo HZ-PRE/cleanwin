@@ -50,7 +50,7 @@ public static class ElevatedService
             if (p == null) return failure;
 
             // Tasks have bounded subprocesses; allow DNS rollback to finish before reading the result.
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(150));
+            using var timeout = new CancellationTokenSource(taskId == "component-cleanup" ? TimeSpan.FromMinutes(32) : TimeSpan.FromSeconds(150));
             await p.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
             if (!File.Exists(resultFile)) return failure;
             var json = File.ReadAllText(resultFile);
@@ -80,6 +80,10 @@ public static class ElevatedService
 
             switch (taskId)
             {
+                case "component-cleanup":
+                    if (argsJson != "{}") throw new ArgumentException("unexpected component cleanup arguments");
+                    result.Ok = ComponentCleanupRule.ExecuteElevated();
+                    break;
                 case "configure-dns":
                 {
                     if (argsJson.Length > 8192) throw new ArgumentException();

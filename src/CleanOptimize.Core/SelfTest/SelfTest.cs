@@ -366,6 +366,8 @@ public static class SelfTest
         RegressionChecks.Run(Check);
         DnsChecks.Run(Check);
         CleanupOptimizationChecks.Run(Check);
+        AuditChecks.Run(Check);
+        CacheExpansionChecks.Run(Check);
         Console.WriteLine(failed == 0 ? "== 全部通过 ==" : $"== {failed} 项失败，禁止发布 ==");
         return failed == 0 ? 0 : 1;
     }
@@ -373,9 +375,6 @@ public static class SelfTest
 
 internal static class RuntimeInterop
 {
-    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
-    private static extern bool CreateSymbolicLinkW(string lpSymlinkFileName, string lpTargetFileName, int dwFlags);
-
     public static bool CreateJunction(string linkPath, string targetPath)
     {
         // junction 用 cmd mklink /J 创建（符号链接需要特权）

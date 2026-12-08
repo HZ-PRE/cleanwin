@@ -34,6 +34,7 @@ public sealed class CleanItem
 /// <summary>一条扫描规则的扫描结果。</summary>
 public sealed class RuleResult
 {
+    internal bool VerifyFileSnapshot { get; set; }
     public string RuleId { get; set; } = "";
     public string Name { get; set; } = "";
     public RuleGroup Group { get; set; }
@@ -70,6 +71,7 @@ public enum CleanItemStatus
     SkippedWhitelist,
     Failed,
     NotFound,
+    SkippedBusy,
 }
 
 public sealed class CleanItemOutcome

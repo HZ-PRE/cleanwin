@@ -33,6 +33,7 @@ internal static class CleanupIssueTests
                 Require(CleanupIssueReport.Reason(report.Items[0]) == Loc.T("clean.reason.locked"), "Locked explanation missing");
                 Require(CleanupIssueReport.Reason(new CleanItemOutcome { Status = CleanItemStatus.NotFound }) == Loc.T("clean.reason.missing"), "Missing explanation incorrect");
                 Require(CleanupIssueReport.Reason(new CleanItemOutcome { Status = CleanItemStatus.Failed }) == Loc.T("clean.reason.unknown"), "Empty reason not explained");
+                Require(CleanupIssueReport.Reason(new CleanItemOutcome { Status = CleanItemStatus.SkippedBusy, Note = Loc.T("clean.update.busy") }) == Loc.T("clean.update.busy"), "Update safety reason was hidden");
                 var clean = new CleanSpacePage(main);
                 var smart = new SmartScanPage(main);
                 clean.ApplyCleanOutcome(summary); smart.ApplyCleanOutcome(summary);

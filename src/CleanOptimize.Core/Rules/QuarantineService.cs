@@ -53,7 +53,10 @@ public sealed class QuarantineService
         get { lock (Lock) { Load(); return _entries!.ToList(); } }
     }
 
-    public long TotalBytes => Entries.Sum(e => e.Size);
+    public long TotalBytes
+    {
+        get { lock (Lock) { Load(); long total = 0; foreach (var entry in _entries!) total += entry.Size; return total; } }
+    }
 
     private void Load()
     {
@@ -118,7 +121,7 @@ public sealed class QuarantineService
     internal void MoveBatchIntoQuarantine(IReadOnlyList<CleanItem> items, string ruleId, CancellationToken ct,
         Func<CleanItem, string?>? validate, Action<CleanItem, bool, string?> report)
     {
-        if (items.Count > 64) throw new ArgumentOutOfRangeException(nameof(items));
+        if (items.Count > 512) throw new ArgumentOutOfRangeException(nameof(items));
         lock (Lock)
         {
             var prepared = new List<(CleanItem Item, QuarantineEntry Entry)>();
@@ -271,12 +274,8 @@ public sealed class QuarantineService
         lock (Lock)
         {
             Load();
-            var expired = _entries!.Where(e => e.ExpireAt <= DateTime.Now).ToList();
-            foreach (var e in expired)
-            {
-                if (TryDeleteStored(e, out _)) _entries!.Remove(e);
-            }
-            if (expired.Count > 0) Persist();
+            var now = DateTime.Now;
+            if (_entries!.RemoveAll(e => e.ExpireAt <= now && TryDeleteStored(e, out _)) > 0) Persist();
         }
     }
 
@@ -289,16 +288,17 @@ public sealed class QuarantineService
         {
             Load();
             var result = new QuarantinePurgeResult();
-            foreach (var e in _entries!.ToList())
+            _entries!.RemoveAll(e =>
             {
                 if (TryDeleteStored(e, out var error))
                 {
-                    _entries!.Remove(e);
                     result.DeletedCount++;
                     result.DeletedBytes += e.Size;
+                    return true;
                 }
-                else result.Failures.Add((e.Id, error ?? "删除失败"));
-            }
+                result.Failures.Add((e.Id, error ?? "删除失败"));
+                return false;
+            });
             Persist();
             if (result.DeletedCount > 0) HistoryService.Add("QuarantinePurge", string.Format(CoreLocalizer.T("history.quar.purged", "清空了隔离区（{0} 个项目）"), result.DeletedCount));
             return result;

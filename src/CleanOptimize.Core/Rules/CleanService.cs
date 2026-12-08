@@ -76,10 +76,14 @@ public sealed class CleanService
             var context = new CleanContext
             {
                 Result = req.Result, Selected = items, UseQuarantine = useQuarantine && req.Rule.CanRestore,
-                Ct = ct, Progress = null, Whitelist = whitelist, Report = Report,
+                Ct = ct, Whitelist = whitelist, Report = Report,
+                ExcludedPaths = settings.ExcludedPaths.ToArray(),
             };
-            context.AllowedRoots.AddRange(req.Rule.AllowedRoots());
-            try { await req.Rule.CleanAsync(context); }
+            try
+            {
+                context.AllowedRoots.AddRange(req.Rule.AllowedRoots());
+                await req.Rule.CleanAsync(context);
+            }
             catch (OperationCanceledException) { summary.Cancelled = true; break; }
             catch (Exception ex)
             {

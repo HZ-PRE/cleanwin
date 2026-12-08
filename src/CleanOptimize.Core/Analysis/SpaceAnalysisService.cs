@@ -130,6 +130,7 @@ public sealed class SpaceAnalysisService
     {
         if (!PathUtil.IsLocalPath(driveRoot) || PathUtil.HasReparseAncestor(driveRoot))
             throw new ArgumentException("仅允许分析本地磁盘目录", nameof(driveRoot));
+        driveRoot = PathUtil.Normalize(driveRoot);
         return await Task.Run(async () =>
         {
             var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -143,7 +144,7 @@ public sealed class SpaceAnalysisService
                 UsedPercent = drive.TotalSize > 0 ? (drive.TotalSize - drive.AvailableFreeSpace) * 100.0 / drive.TotalSize : 0,
             };
 
-            var dirSizes = new ConcurrentDictionary<string, (long size, int files)>();
+            var dirSizes = new ConcurrentDictionary<string, (long size, int files)>(StringComparer.OrdinalIgnoreCase);
             var dirsQueue = Channel.CreateUnbounded<string>();
             var settings = SettingsService.Current;
             var excluded = settings.ExcludedPaths.ToArray();
@@ -332,9 +333,8 @@ public sealed class SpaceAnalysisService
                     .OrderByDescending(n => n.Size)
                     .Take(40)
                     .ToList();
-                var total = children.Sum(c => c.Size);
                 foreach (var c in children)
-                    c.PercentOfParent = total > 0 ? c.Size * 100.0 / total : 0;
+                    c.PercentOfParent = node.Size > 0 ? c.Size * 100.0 / node.Size : 0;
                 node.Children.AddRange(children);
             }
             catch { }

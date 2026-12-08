@@ -10,7 +10,7 @@ namespace CleanOptimize.App.Pages;
 public partial class CleanSpacePage : Page, IParamPage
 {
     private readonly MainWindow _main;
-    private readonly ScannerService _scanner = new();
+    private readonly ScannerService _scanner;
     private int _tab;
     internal int SelectedTab => _tab;
     private CancellationTokenSource? _scanCts;
@@ -20,7 +20,6 @@ public partial class CleanSpacePage : Page, IParamPage
 
     /// <summary>tab -> 已扫描的行。</summary>
     private readonly Dictionary<int, List<ScanRowVM>> _tabRows = new();
-    private readonly Dictionary<int, List<(IScanRule rule, RuleResult res)>> _tabResults = new();
 
     private static string[] TabNotes() => new[]
     {
@@ -31,16 +30,17 @@ public partial class CleanSpacePage : Page, IParamPage
         Services.Loc.T("clean.tabnote.4"),
     };
 
-    public CleanSpacePage(MainWindow main)
+    public CleanSpacePage(MainWindow main, ScannerService? scanner = null)
     {
         InitializeComponent();
         _main = main;
+        _scanner = scanner ?? new ScannerService();
     }
 
     public void OnNavigated(object? param)
     {
         if (param is int t) SetTab(t);
-        else if (!_tabResults.ContainsKey(_tab) || !_tabRows.ContainsKey(_tab)) SetTab(_tab);
+        else if (!_tabRows.ContainsKey(_tab)) SetTab(_tab);
     }
 
     private void Tab_Checked(object sender, RoutedEventArgs e)
@@ -51,7 +51,9 @@ public partial class CleanSpacePage : Page, IParamPage
 
     private int _settingsRevision = -1;
 
-    private async void SetTab(int tab)
+    private async void SetTab(int tab) => await SelectTabAsync(tab);
+
+    internal async Task SelectTabAsync(int tab)
     {
         if (tab < 0 || tab > 4) return;
         _scanCts?.Cancel();
@@ -60,7 +62,6 @@ public partial class CleanSpacePage : Page, IParamPage
         if (_settingsRevision != CleanOptimize.Core.Store.SettingsService.Revision)
         {
             _tabRows.Clear();
-            _tabResults.Clear();
         }
         _settingsRevision = CleanOptimize.Core.Store.SettingsService.Revision;
         PrivacyBanner.Visibility = tab == 3 ? Visibility.Visible : Visibility.Collapsed;
@@ -74,7 +75,7 @@ public partial class CleanSpacePage : Page, IParamPage
             await RefreshRecycleAsync();
             return;
         }
-        if (!_tabRows.ContainsKey(tab))
+        if (!_tabRows.ContainsKey(tab) && !_mutating)
         {
             await ScanGroupAsync(tab);
         }
@@ -93,7 +94,7 @@ public partial class CleanSpacePage : Page, IParamPage
         _ => Enumerable.Empty<IScanRule>(),
     };
 
-    private async Task ScanGroupAsync(int tab)
+    internal async Task ScanGroupAsync(int tab)
     {
         _scanCts?.Cancel();
         var scanCts = new CancellationTokenSource();
@@ -125,9 +126,8 @@ public partial class CleanSpacePage : Page, IParamPage
             var results = await _scanner.ScanAsync(rules, ctx, progress);
             ct.ThrowIfCancellationRequested();
             var pairs = rules.Zip(results, (rule, res) => (rule, res))
-                             .Where(p => p.res.Error == null && p.res.TotalSize > 0)
+                             .Where(p => p.res.Error == null && (p.res.TotalSize > 0 || p.res.Items.Count > 0))
                              .ToList();
-            _tabResults[tab] = pairs;
             _tabRows[tab] = pairs.Select(p => new ScanRowVM(p.res, p.rule)).ToList();
         }
         catch (OperationCanceledException) { }
@@ -164,7 +164,7 @@ public partial class CleanSpacePage : Page, IParamPage
             RuleList.Children.Add(handle.Row);
         }
         EmptyGroupText.Visibility = found ? Visibility.Collapsed : Visibility.Visible;
-        EmptyGroupText.Text = _tabResults.ContainsKey(tab)
+        EmptyGroupText.Text = _tabRows.ContainsKey(tab)
             ? Services.Loc.T("clean.empty.clean")
             : Services.Loc.T("clean.empty.group");
         UpdateSelectionSummary();
@@ -181,11 +181,15 @@ public partial class CleanSpacePage : Page, IParamPage
 
     private async void BtnScanGroup_Click(object sender, RoutedEventArgs e)
     {
+        if (_mutating) return;
         await ScanGroupAsync(_tab);
     }
 
-    private async void BtnCleanSel_Click(object sender, RoutedEventArgs e)
+    private async void BtnCleanSel_Click(object sender, RoutedEventArgs e) => await CleanSelectedAsync();
+
+    internal async Task CleanSelectedAsync(Func<string, bool>? confirm = null)
     {
+        if (OperationActive || !_main.CanInteract) return;
         var rows = (_tabRows.GetValueOrDefault(_tab) ?? new()).Where(r => r.Selected).ToList();
         if (rows.Count == 0)
         {
@@ -195,10 +199,10 @@ public partial class CleanSpacePage : Page, IParamPage
         string confirmMsg = string.Format(Services.Loc.T("dlg.clean.nrules"), rows.Count, SizeText.OfBytes(rows.Sum(r => r.Res.TotalSize)));
         if (_tab == 3) confirmMsg += "\n\n" + Services.Loc.T("clean.privacy.warn");
         confirmMsg += "\n" + Services.Loc.T("dlg.clean.quarantinehint");
-        if (!Services.DialogService.Confirm(_main, Services.Loc.T("dlg.clean.selected.title"), confirmMsg, Services.Loc.T("btn.clean.start")))
+        if (!(confirm?.Invoke(confirmMsg) ?? Services.DialogService.Confirm(_main, Services.Loc.T("dlg.clean.selected.title"), confirmMsg, Services.Loc.T("btn.clean.start"))))
             return;
 
-        BtnCleanSel.IsEnabled = false;
+        BtnCleanSel.IsEnabled = BtnScanGroup.IsEnabled = false;
         _mutating = true;
         try
         {
@@ -215,10 +219,10 @@ public partial class CleanSpacePage : Page, IParamPage
                             (summary.QuarantineCount > 0 ? "\n" + string.Format(Services.Loc.T("ui.clean.quarantined"), SizeText.OfBytes(summary.QuarantinedBytes)) : "") +
                             (_issues is { Total: > 0 } ? "\n" + _issues.Summary : ""),
                             summary.FailCount > 0 || summary.SkipCount > 0 ? ToastType.Warning : ToastType.Success);
-            _issues?.Show(_main);
-            _tabRows.Remove(_tab);
-            _tabResults.Remove(_tab);
-            await ScanGroupAsync(_tab);
+            if (_main.CanInteract) _issues?.Show(_main);
+            // Rules in different tabs can share cache roots. Invalidate every old snapshot.
+            _tabRows.Clear();
+            if (_main.CanInteract && _tab != 4) await ScanGroupAsync(_tab);
         }
         catch (Exception ex)
         {
@@ -226,7 +230,7 @@ public partial class CleanSpacePage : Page, IParamPage
         }
         finally
         {
-            BtnCleanSel.IsEnabled = true;
+            BtnCleanSel.IsEnabled = BtnScanGroup.IsEnabled = true;
             _mutating = false;
         }
     }
@@ -252,6 +256,7 @@ public partial class CleanSpacePage : Page, IParamPage
 
     private async void BtnEmptyBin_Click(object sender, RoutedEventArgs e)
     {
+        if (OperationActive || !_main.CanInteract) return;
         var (size, count) = Core.Utils.ShellUtil.QueryRecycleBin();
         if (count == 0) return;
         if (!Services.DialogService.Confirm(_main, Services.Loc.T("recycle.confirm.title"),
@@ -262,7 +267,7 @@ public partial class CleanSpacePage : Page, IParamPage
         try
         {
         var ok = await Task.Run(() => Core.Utils.ShellUtil.EmptyRecycleBin());
-        Core.Store.HistoryService.Add("Clean", string.Format(Services.Loc.T("clean.recyclebin.cleared"), count), "", size);
+        if (ok) Core.Store.HistoryService.Add("Clean", string.Format(Services.Loc.T("clean.recyclebin.cleared"), count), "", size);
         _main.ShowToast(ok ? Services.Loc.T("toast.binemptied") : Services.Loc.T("toast.failed"), ok ? ToastType.Success : ToastType.Warning);
         await RefreshRecycleAsync();
         }
